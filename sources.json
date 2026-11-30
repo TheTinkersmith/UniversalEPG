@@ -1,0 +1,352 @@
+{
+  "days_ahead": 7,
+  "days_back": 1,
+  "sources": [
+    {
+      "name": "IPTV Nexus",
+      "url": "https://dearbulut.github.io/iptv/epg/guide.xml.gz",
+      "enabled": true,
+      "required": true,
+      "scope": "filtered",
+      "note": "Publisher states code and data are public domain; third-party rights may still apply."
+    },
+    {
+      "name": "EPGShare US national",
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Free for legal use; public redistribution permission not established."
+    },
+    {
+      "name": "EPGShare US locals",
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS2.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established."
+    },
+    {
+      "name": "EPGShare US sports",
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established."
+    },
+    {
+      "name": "EPGShare worldwide",
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Public redistribution permission not established; large download."
+    },
+    {
+      "name": "EPGTalk US",
+      "url": "https://epgtalk.com/US_guide.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established. Publisher requests at most one or two fetches daily and attribution; adjust workflow before enabling."
+    },
+    {
+      "name": "EPGTalk US locals",
+      "url": "https://epgtalk.com/US_local_guide.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established. Publisher requests at most one or two fetches daily and attribution; adjust workflow before enabling."
+    },
+    {
+      "name": "EPGTalk sports",
+      "url": "https://epgtalk.com/Sports_guide.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established. Publisher requests at most one or two fetches daily and attribution; adjust workflow before enabling."
+    },
+    {
+      "name": "EPGenius 6",
+      "url": "https://raw.githubusercontent.com/ferteque/Curated-M3U-Repository/main/epg6.xml.gz",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "User's previous feed; public redistribution permission not established."
+    },
+    {
+      "name": "EPGenius 9",
+      "url": "https://raw.githubusercontent.com/ferteque/Curated-M3U-Repository/main/epg9.xml.gz",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "User's previous feed; public redistribution permission not established."
+    },
+    {
+      "name": "EPG.pw worldwide",
+      "url": "https://epg.pw/xmltv/epg.xml.gz",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Public republication prohibited by service terms; keep disabled for public hosting.",
+      "reference": "https://epg.pw/terms.html"
+    },
+    {
+      "name": "EPG.pw United States",
+      "url": "https://epg.pw/xmltv/epg_US.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public republication prohibited by service terms; keep disabled for public hosting.",
+      "reference": "https://epg.pw/xmltv.html?lang=en"
+    },
+    {
+      "name": "US-EPG (vcicio)",
+      "url": "https://vcicio.github.io/US-EPG/merged_epg.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Aggregates EPGShare US feeds; overlaps existing sources. Public redistribution permission not established."
+    },
+    {
+      "name": "Open-EPG US 1",
+      "url": "https://www.open-epg.com/files/unitedstates1.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 2",
+      "url": "https://www.open-epg.com/files/unitedstates2.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 3",
+      "url": "https://www.open-epg.com/files/unitedstates3.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 4",
+      "url": "https://www.open-epg.com/files/unitedstates4.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 5",
+      "url": "https://www.open-epg.com/files/unitedstates5.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 6",
+      "url": "https://www.open-epg.com/files/unitedstates6.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 7",
+      "url": "https://www.open-epg.com/files/unitedstates7.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 8",
+      "url": "https://www.open-epg.com/files/unitedstates8.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 9",
+      "url": "https://www.open-epg.com/files/unitedstates9.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 10",
+      "url": "https://www.open-epg.com/files/unitedstates10.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG US 11",
+      "url": "https://www.open-epg.com/files/unitedstates11.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Reported country-specific endpoint; live XML not tested. Publisher requests one fetch daily; adjust workflow before enabling.",
+      "reference": "https://www.open-epg.com/app/epgguide.php"
+    },
+    {
+      "name": "Open-EPG sports 1",
+      "url": "https://www.open-epg.com/files/sports1.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Publisher requests one fetch daily; adjust workflow before enabling. Public redistribution permission not established."
+    },
+    {
+      "name": "IPTV-EPG.org US",
+      "url": "https://iptv-epg.org/files/epg-us.xml",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established; live XML download not tested.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Canada sports filter",
+      "url": "https://iptv-epg.org/files/epg-ca.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org United Kingdom sports filter",
+      "url": "https://iptv-epg.org/files/epg-gb.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Australia sports filter",
+      "url": "https://iptv-epg.org/files/epg-au.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Germany sports filter",
+      "url": "https://iptv-epg.org/files/epg-de.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org France sports filter",
+      "url": "https://iptv-epg.org/files/epg-fr.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org India sports filter",
+      "url": "https://iptv-epg.org/files/epg-in.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Brazil sports filter",
+      "url": "https://iptv-epg.org/files/epg-br.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Spain sports filter",
+      "url": "https://iptv-epg.org/files/epg-es.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Italy sports filter",
+      "url": "https://iptv-epg.org/files/epg-it.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "IPTV-EPG.org Mexico sports filter",
+      "url": "https://iptv-epg.org/files/epg-mx.xml",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Country endpoint candidate; verify exact code and live XML before enabling. Public redistribution permission not established.",
+      "reference": "https://iptv-epg.org/guides"
+    },
+    {
+      "name": "i.mjh.nz PlutoTV US",
+      "url": "https://i.mjh.nz/PlutoTV/us.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established; live XML download not tested."
+    },
+    {
+      "name": "i.mjh.nz SamsungTVPlus US",
+      "url": "https://i.mjh.nz/SamsungTVPlus/us.xml.gz",
+      "enabled": false,
+      "scope": "all",
+      "note": "Public redistribution permission not established; live XML download not tested."
+    },
+    {
+      "name": "EPGTalk combined",
+      "url": "https://epgtalk.com/guide.xml.gz",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Overlaps existing EPGTalk sources; publisher requests at most one or two fetches daily and attribution. Review terms before enabling."
+    },
+    {
+      "name": "EPGTalk free TV",
+      "url": "https://epgtalk.com/FreeTV_guide.xml.gz",
+      "enabled": false,
+      "scope": "filtered",
+      "note": "Publisher requests at most one or two fetches daily and attribution. Review terms before enabling."
+    }
+  ],
+  "aliases": {},
+  "include_ids": [],
+  "exclude_ids": [],
+  "catalog_only": [
+    {
+      "name": "IPTV-org EPG",
+      "enabled": false,
+      "url": "https://github.com/iptv-org/epg",
+      "note": "Grabber software, not an XMLTV feed URL; requires separate generation step. Channel metadata API already used by build script."
+    },
+    {
+      "name": "GlobeTV EPG",
+      "enabled": false,
+      "url": "https://github.com/globetvapp/epg",
+      "note": "Repository returned 404 on current check; no live endpoint confirmed."
+    },
+    {
+      "name": "XMLTV.se",
+      "enabled": false,
+      "url": null,
+      "note": "Historical source; domain now displays unrelated gambling content. Do not use."
+    },
+    {
+      "name": "EPG.today free weekly",
+      "enabled": false,
+      "url": "https://epg.today/free",
+      "note": "Titles-only regional guides, weekly access restriction; no direct compatible endpoint selected."
+    },
+    {
+      "name": "EPGenius additional curated guides",
+      "enabled": false,
+      "url": "https://github.com/ferteque/Curated-M3U-Repository",
+      "note": "Additional numbered guides not audited for scope or permissions; existing EPG 6 and 9 retained above."
+    },
+    {
+      "name": "Worldwide PPV and event schedules",
+      "enabled": false,
+      "url": null,
+      "note": "No comprehensive free direct XMLTV endpoint confirmed. Event metadata requires separate integration and provider stream mapping."
+    }
+  ]
+}
