@@ -95,16 +95,28 @@ def load_source(path, source, cfg, metadata, begin, end):
     return channels, programmes
 
 def merge(channels, schedules, new_channels, new_programmes):
+    accepted_count = rejected_overlap_count = 0
+    rejected_overlap_seconds = 0
     for cid, rows in new_programmes.items():
         accepted = schedules[cid]
         starts = [row[0] for row in accepted]
         for start, stop, elem in sorted(rows, key=lambda x:(x[0],x[1])):
             i = bisect.bisect_left(starts, start)
-            if (i and accepted[i-1][1] > start) or (i < len(accepted) and accepted[i][0] < stop):
+            conflict = None
+            if i and accepted[i-1][1] > start:
+                conflict = accepted[i-1]
+            if i < len(accepted) and accepted[i][0] < stop:
+                if conflict is None or accepted[i][0] < conflict[0]:
+                    conflict = accepted[i]
+            if conflict is not None:
+                rejected_overlap_count += 1
+                rejected_overlap_seconds += max(0, int((min(stop, conflict[1]) - max(start, conflict[0])).total_seconds()))
                 continue
             starts.insert(i,start); accepted.insert(i,(start,stop,elem))
+            accepted_count += 1
         if accepted:
             channels.setdefault(cid, new_channels[cid])
+    return accepted_count, rejected_overlap_count, rejected_overlap_seconds
 
 def build(config='sources.json', output='_site'):
     cfg = json.loads(Path(config).read_text(encoding='utf-8'))
@@ -123,8 +135,8 @@ def build(config='sources.json', output='_site'):
                 ch, pg = load_source(p, source, cfg, metadata, begin, end)
                 count = sum(map(len,pg.values()))
                 if not count: raise ValueError('No current matching programmes')
-                merge(channels, schedules, ch, pg)
-                report.append(f"{source['name']}: {len(ch)} selected channels, {count} current programmes before merge")
+                added, rejected, overlap_seconds = merge(channels, schedules, ch, pg)
+                report.append(f"{source['name']}: {len(ch)} selected channels; {count} programmes in date window; {added} accepted; {rejected} rejected for overlap ({overlap_seconds:,} overlapping seconds)")
             except Exception as exc:
                 report.append(f"{source['name']}: FAILED ({exc})")
                 print(report[-1], file=sys.stderr)
