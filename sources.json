@@ -13,49 +13,49 @@
     {
       "name": "EPGShare US national",
       "url": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "all",
       "note": "Free for legal use; public redistribution permission not established."
     },
     {
       "name": "EPGShare US locals",
       "url": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS2.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "all",
       "note": "Public redistribution permission not established."
     },
     {
       "name": "EPGShare US sports",
       "url": "https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "all",
       "note": "Public redistribution permission not established."
     },
     {
       "name": "EPGShare worldwide",
       "url": "https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "filtered",
       "note": "Public redistribution permission not established; large download."
     },
     {
       "name": "EPGTalk US",
       "url": "https://epgtalk.com/US_guide.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "all",
       "note": "Public redistribution permission not established. Publisher requests at most one or two fetches daily and attribution; adjust workflow before enabling."
     },
     {
       "name": "EPGTalk US locals",
       "url": "https://epgtalk.com/US_local_guide.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "all",
       "note": "Public redistribution permission not established. Publisher requests at most one or two fetches daily and attribution; adjust workflow before enabling."
     },
     {
       "name": "EPGTalk sports",
       "url": "https://epgtalk.com/Sports_guide.xml.gz",
-      "enabled": false,
+      "enabled": true,
       "scope": "all",
       "note": "Public redistribution permission not established. Publisher requests at most one or two fetches daily and attribution; adjust workflow before enabling."
     },
