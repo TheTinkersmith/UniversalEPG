@@ -10,6 +10,10 @@ on:
       - 'build_epg.py'
       - 'sources.json'
       - '.github/workflows/update-epg.yml'
+      - 'scripts/**'
+      - 'config/**'
+      - 'maps/**'
+      - 'requirements.txt'
 
 permissions:
   contents: read
@@ -23,7 +27,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
 
@@ -31,6 +35,21 @@ jobs:
 
       - name: Generate and validate EPG
         run: python3 build_epg.py
+
+      # ---- curated per-playlist EPGs from the channel maps your PC uploads
+      #      (a failure here never blocks publishing master.xml.gz)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install curator dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build curated EPGs
+        continue-on-error: true
+        run: python scripts/epg_curate.py --mode apply --config config/playlists.yml
+      # ----
 
       - uses: actions/upload-pages-artifact@v4
         with:
