@@ -1,0 +1,581 @@
+#!/usr/bin/env python3
+"""
+epg_curate.py - build a playlist-specific XMLTV guide from one or more universal EPGs.
+
+The playlist is only read, never modified. For every playlist in config/playlists.yml:
+  * live channels are classified (US / US sports -> full matching, international sports -> automatic,
+    everything else ignored); movies and series are skipped
+  * duplicate entries ("children") are grouped under one "parent" channel
+  * each parent is matched to the EPG: call sign, tvg-id, names, fuzzy names; all candidates are then
+    cross-checked by comparing their schedules, so mislabeled and wrongly time-zoned feeds are rejected
+  * event channels ("ESPN+ 066 : A @ B NOV 30 - 7:00 PM ET") get a guide built from the event in the name
+  * every child gets its own guide entry under the identifier the player uses (tvg-id, else tvg-name)
+Outputs: epg/<name>.xml.gz and reports/<name>/ (review.md, matches.csv, decisions-auto.yml)
+
+Usage: python scripts/epg_curate.py [--config config/playlists.yml] [--only NAME]
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from epgcurator.epgindex import EPGIndex, ts_minutes  # noqa: E402
+from epgcurator.events import event_programmes  # noqa: E402
+from epgcurator.matcher import Matcher, build_parents  # noqa: E402
+from epgcurator.normalize import callsign_from_id, compact_key  # noqa: E402
+from epgcurator.playlist import classify, iter_live_entries, learn_prefixes  # noqa: E402
+from epgcurator.writer import Output, stream_programmes  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+T0 = time.time()
+
+
+def log(msg):
+    print(f"[{time.time() - T0:6.1f}s] {msg}", flush=True)
+
+
+def expand(value: str) -> str:
+    """Replace ${NAME} with the environment variable NAME (GitHub secrets are passed this way)."""
+    def sub(m):
+        v = os.environ.get(m.group(1))
+        if v is None:
+            raise ValueError(f"environment variable {m.group(1)} is not set (add it as a GitHub secret and to the workflow env)")
+        return v
+    return re.sub(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}", sub, value)
+
+
+def fetch(source: str, work: Path) -> Path:
+    shown = source
+    source = expand(source)
+    if re.match(r"^https?://", source, re.I):
+        dest = work / f"{len(list(work.iterdir()))}_download"
+        log(f"downloading {shown}")      # the unexpanded form, so secrets never reach the log
+        req = urllib.request.Request(source, headers={"User-Agent": "Mozilla/5.0 (epg-curator)"})
+        with urllib.request.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
+            shutil.copyfileobj(r, f)
+        return dest
+    p = Path(source) if os.path.isabs(source) else ROOT / source
+    if not p.exists():
+        sys.exit(f"source not found: {source}")
+    return p
+
+
+def restore_previous(name, settings, out_dir, gz):
+    """Keep serving the last published guide when a playlist fails (Pages rebuilds the site from scratch)."""
+    base = settings.get("fallback_url")
+    if not base:
+        return
+    fname = f"{name}.xml{'.gz' if gz else ''}"
+    try:
+        req = urllib.request.Request(f"{base.rstrip('/')}/{fname}", headers={"User-Agent": "Mozilla/5.0 (epg-curator)"})
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(req, timeout=300) as r, open(out_dir / fname, "wb") as f:
+            shutil.copyfileobj(r, f)
+        log(f"[{name}] previous guide restored from {base}")
+    except Exception as exc:
+        log(f"[{name}] no previous guide restored: {exc}")
+
+
+def load_yaml(path) -> dict:
+    p = Path(path) if os.path.isabs(str(path)) else ROOT / path
+    if not p.exists():
+        return {}
+    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+
+
+# ---------------------------------------------------------------- id collisions
+
+def resolve_collisions(parents, events_ok):
+    """Several parents can share one tvg-id/tvg-name. The guide can carry only one schedule per identifier."""
+    by_out = collections.defaultdict(list)
+    for p in parents.values():
+        for e in p.children:
+            by_out[e.out_id].append((p, e))
+    assign, collisions = {}, []
+    for out_id, lst in by_out.items():
+        targets = {}
+        for p, e in lst:
+            if p.kind == "event":
+                if e.idx in events_ok:
+                    targets.setdefault(("event", e.idx), []).append((p, e))
+            elif p.epg_id and p.status not in ("unresolved", "skipped"):
+                targets.setdefault((p.epg_id, p.epg_shift), []).append((p, e))
+        if not targets:
+            continue
+        if len(targets) == 1:
+            (t, members), = targets.items()
+            assign[out_id] = (t, members)
+            continue
+        # choose the target whose parent name best agrees with the identifier
+        oc = re.sub(r"\.[a-z0-9_]{1,12}$", "", out_id.lower().split("@")[0])
+        oc = re.sub(r"[^a-z0-9]", "", oc)
+        ocs = callsign_from_id(out_id)
+
+        def fit(item):
+            t, members = item
+            p = members[0][0]
+            score = 0.0
+            if ocs and p.callsign and ocs[0] == p.callsign[0]:
+                score += 3
+            pk = compact_key(p.names[0] if p.names else p.key)
+            if pk and (pk == oc or pk in oc or oc in pk):
+                score += 2
+            score += {"user": 3, "high": 1.5, "medium": 1, "low": 0.5}.get(p.confidence, 0)
+            score += 0.1 * len(members)
+            return score
+
+        ranked = sorted(targets.items(), key=fit, reverse=True)
+        assign[out_id] = ranked[0]
+        collisions.append({"out_id": out_id, "chosen": ranked[0], "losers": ranked[1:]})
+    return assign, collisions
+
+
+# ---------------------------------------------------------------- reports
+
+def esc(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def alt_label(c):
+    off = "" if c["offset"] in ("", 0) else f" {c['offset']:+d}h"
+    flag = " placeholder" if c.get("dummy") else ""
+    return f"{c['id']} [group {c['group']}{off}{flag}]"
+
+
+def child_examples(p, n=4):
+    labels = list(dict.fromkeys(e.label for e in p.children))
+    more = f" (+{len(labels) - n} more)" if len(labels) > n else ""
+    return "; ".join(labels[:n]) + more
+
+
+def write_reports(name, rdir: Path, idx, parents, collisions, stats, ev_stats):
+    rdir.mkdir(parents=True, exist_ok=True)
+    P = list(parents.values())
+    us = [p for p in P if p.scope == "us" and p.kind != "event"]
+    intl = [p for p in P if p.scope == "intl_sport" and p.kind != "event"]
+
+    def ch_name(cid):
+        c = idx.channels.get(cid)
+        return c.names[0] if c else ""
+
+    L = [f"# EPG review: {name}", "", f"Generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC", ""]
+    L += ["## Summary", ""]
+    for k, v in stats.items():
+        L.append(f"- {k}: **{v}**")
+    L += ["", "Linear channels (events are counted separately below):", "",
+          "| Scope | Parents | Resolved | Auto-resolved (pinned) | Unresolved | No EPG expected (24/7, on-demand, numbered) | Entries with a guide |",
+          "|---|---|---|---|---|---|---|"]
+    for label, group in (("US + US sports", us), ("International sports", intl)):
+        c = collections.Counter(p.status for p in group)
+        kids = sum(len(p.children) for p in group if p.status in ("resolved", "auto", "user"))
+        L.append(f"| {label} | {len(group)} | {c['resolved'] + c['user']} | {c['auto']} | {c['unresolved']} | {c['no-epg']} | "
+                 f"{kids} / {sum(len(p.children) for p in group)} |")
+    L += ["", "Event channels (guide built from the event in the channel name): " +
+          ", ".join(f"{k}: {v}" for k, v in sorted(ev_stats.items())), ""]
+
+    # ---- unresolved (US only - international sports are not asked about)
+    un = sorted([p for p in us if p.status == "unresolved"], key=lambda p: (-len(p.children), p.key))
+    L += ["## 1. Unresolved - US (needs your input)", "",
+          "Add an entry to `config/decisions.yml` (`\"<parent key>\": <EPG channel id>` or `none`).", "",
+          "| Parent key | Kind | Children | Examples | Why | Best candidates |", "|---|---|---|---|---|---|"]
+    for p in un:
+        cands = "; ".join(f"{c['id']} ({esc(c['name'])})" for c in p.candidates[:3]) or "-"
+        L.append(f"| `{esc(p.key)}` | {p.kind} | {len(p.children)} | {esc(child_examples(p))} | {esc('; '.join(p.reasons))} | {esc(cands)} |")
+
+    # ---- auto-resolved conflicts
+    au = [p for p in us if p.status == "auto"]
+    cats = [("Approximate name match (alias, subset, core or fuzzy name)", lambda r: r.startswith("approximate")),
+            ("Candidates disagree (different channels claim this name)", lambda r: r.startswith("candidates disagree")),
+            ("West feed: no west listing in the EPG, east schedule shifted +3h", lambda r: r.startswith("no west-feed")),
+            ("Provider tvg-id points to another channel (channel name used)", lambda r: r.startswith("tvg-id mismatch")),
+            ("Other", lambda r: True)]
+    L += ["", "## 2. Auto-resolved conflicts - US (review the decision)", "",
+          "Each parent is listed once, under its first reason. Override any line in `config/decisions.yml`.", ""]
+    placed = set()
+    for title, test in cats:
+        rows = [p for p in au if p.key not in placed and p.reasons and test(p.reasons[0])]
+        if not rows:
+            continue
+        placed |= {p.key for p in rows}
+        rows.sort(key=lambda p: ({"low": 0, "medium": 1, "high": 2}.get(p.confidence, 3), p.key))
+        L += [f"### {title} ({len(rows)})", "",
+              "| Parent key | Children | Examples | Chosen EPG channel | Shift | Confidence | Why it was pinned | Alternatives |",
+              "|---|---|---|---|---|---|---|---|"]
+        for p in rows:
+            alts = "; ".join([alt_label(c) for c in p.candidates if c["id"] != p.epg_id][:4]) or "-"
+            L.append(f"| `{esc(p.key)}` | {len(p.children)} | {esc(child_examples(p, 3))} | {esc(p.epg_id)} ({esc(ch_name(p.epg_id))}) | "
+                     f"{'+%dh' % p.epg_shift if p.epg_shift else ''} | {p.confidence} | {esc('; '.join(p.reasons))} | {esc(alts)} |")
+        L.append("")
+
+    # ---- identifier collisions
+    L += ["", "## 3. Shared tvg-id / tvg-name collisions (playlist cannot be changed)", "",
+          "Different channels in the playlist use the same identifier; the guide can only carry one schedule for it.", "",
+          "| Identifier | Guide given to | Also used by (gets the wrong guide) |", "|---|---|---|"]
+    for c in sorted(collisions, key=lambda c: c["out_id"]):
+        (t, members) = c["chosen"]
+        win = f"{members[0][0].key} -> {t[0] if t[0] != 'event' else 'event'}"
+        lose = "; ".join(f"{m[0][0].key} ({esc(m[0][1].label)})" for _, m in c["losers"])
+        L.append(f"| `{esc(c['out_id'])}` | {esc(win)} | {esc(lose)} |")
+
+    # ---- resolved (compact)
+    rs = sorted([p for p in us if p.status in ("resolved", "user")], key=lambda p: p.key)
+    L += ["", "## 4. Resolved automatically - US (for spot checks)", "",
+          "| Parent key | Children | Chosen EPG channel | Shift | Confidence | Evidence |", "|---|---|---|---|---|---|"]
+    for p in rs:
+        evid = next((c["evidence"] for c in p.candidates if c["id"] == p.epg_id), ["decisions.yml"])
+        L.append(f"| `{esc(p.key)}` | {len(p.children)} | {esc(p.epg_id)} ({esc(ch_name(p.epg_id))}) | "
+                 f"{'+%dh' % p.epg_shift if p.epg_shift else ''} | {p.confidence} | {esc('; '.join(evid[:2]))} |")
+
+    # ---- international sports
+    L += ["", "## 5. International sports (automatic, not asked)", "",
+          "| Parent key | Children | Status | EPG channel | Confidence | Note |", "|---|---|---|---|---|---|"]
+    for p in sorted(intl, key=lambda p: (p.status, p.key)):
+        L.append(f"| `{esc(p.key)}` | {len(p.children)} | {p.status} | {esc(p.epg_id)} {('(' + esc(ch_name(p.epg_id)) + ')') if p.epg_id else ''} | "
+                 f"{p.confidence} | {esc('; '.join(p.reasons)[:160])} |")
+    # ---- EPG source reliability (from schedule cross-checks)
+    from epgcurator.epgindex import id_suffix
+    rel = collections.defaultdict(lambda: {"chosen": 0, "agreed": 0, "offset": collections.Counter()})
+    for p in P:
+        for c in p.candidates:
+            src = id_suffix(c["id"]) or "(numeric id)"
+            if c["id"] == p.epg_id:
+                rel[src]["chosen"] += 1
+            if c["offset"] == 0:
+                rel[src]["agreed"] += 1
+            elif c["offset"] not in ("", None):
+                rel[src]["offset"][c["offset"]] += 1
+    L += ["", "## 6. EPG source reliability (schedule cross-checks)", "",
+          "| Source (id suffix) | Chosen | In agreement | Time-offset | Typical offset |", "|---|---|---|---|---|"]
+    for src, r in sorted(rel.items(), key=lambda x: -(x[1]["chosen"] + x[1]["agreed"] + sum(x[1]["offset"].values())))[:25]:
+        n_off = sum(r["offset"].values())
+        typ = ", ".join(f"{k:+d}h x{v}" for k, v in r["offset"].most_common(2))
+        L.append(f"| {src} | {r['chosen']} | {r['agreed']} | {n_off} | {typ} |")
+    (rdir / "review.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+    # ---- CSV of every child
+    with open(rdir / "matches.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["scope", "kind", "parent_key", "status", "confidence", "channel", "group", "tvg-id", "guide_id",
+                    "epg_id", "epg_name", "shift_h", "reasons"])
+        for p in sorted(P, key=lambda p: (p.scope, p.key)):
+            for e in p.children:
+                w.writerow([p.scope, p.kind, p.key, p.status, p.confidence, e.label, e.group, e.tvg_id, e.out_id,
+                            p.epg_id, ch_name(p.epg_id), p.epg_shift, "; ".join(p.reasons)])
+
+    # ---- current automatic decisions, ready to copy into config/decisions.yml
+    auto = {p.key: ({"id": p.epg_id, "shift": p.epg_shift} if p.epg_shift else p.epg_id)
+            for p in sorted(P, key=lambda p: p.key) if p.epg_id and p.kind != "event"}
+    (rdir / "decisions-auto.yml").write_text(
+        "# Automatic decisions from the last run (for reference). Copy any line into config/decisions.yml to pin it.\n"
+        + yaml.safe_dump(auto, sort_keys=True, allow_unicode=True, width=200), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- maps (local matching -> GitHub)
+
+def write_map(name, maps_dir, assign, ev_progs, idx, now):
+    """Static associations for one playlist: guide id -> universal EPG channel(s), plus event listings."""
+    import json
+    channels, events = [], []
+    for out_id, (t, members) in sorted(assign.items()):
+        p, e = members[0]
+        names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
+        if t[0] == "event":
+            events.append({"id": out_id, "names": names, "icon": e.logo,
+                           "programmes": [[s.strftime("%Y%m%d%H%M%S +0000"), st.strftime("%Y%m%d%H%M%S +0000"), title, desc]
+                                          for s, st, title, desc in ev_progs[t[1]]]})
+            continue
+        src = [t[0]]
+        if p.feed != "west":   # backups: other feeds that agreed with the chosen one
+            src += [c["id"] for c in p.candidates
+                    if c["id"] != t[0] and c["group"] == 0 and c["offset"] == 0 and not c.get("dummy")][:2]
+        channels.append({"id": out_id, "names": names, "icon": idx.channels[t[0]].icon or e.logo,
+                         "src": src, "shift": t[1], "key": p.key})
+    maps_dir.mkdir(parents=True, exist_ok=True)
+    data = {"playlist": name, "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
+            "channels": channels, "events": events}
+    (maps_dir / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
+    """Build each playlist's guide from its map and the universal EPG (no playlist download)."""
+    import json
+    import xml.etree.ElementTree as ET
+    from xml.sax.saxutils import escape
+    from epgcurator.epgindex import open_maybe_gz
+    from epgcurator.writer import _shift
+
+    names = [p["name"] for p in cfg.get("playlists", []) if not args.only or p["name"] == args.only]
+    maps = {}
+    for n in names:
+        f = maps_dir / f"{n}.json"
+        if f.exists():
+            maps[n] = json.loads(f.read_text(encoding="utf-8"))
+        else:
+            log(f"[{n}] no map yet ({f}); skipped")
+    if not maps:
+        sys.exit("no maps found")
+    need = {s for m in maps.values() for c in m["channels"] for s in c["src"]}
+    progs = collections.defaultdict(list)    # epg id -> [(start, stop, xml with placeholders)]
+    sources = [args.epg] if args.epg else (cfg.get("sources") or [])
+    sources = [sources] if isinstance(sources, str) else sources
+    with tempfile.TemporaryDirectory() as td:
+        seen_ids = set()
+        for src in sources:
+            try:
+                path = fetch(src, Path(td))
+            except Exception as exc:
+                log(f"EPG source skipped ({src}): {exc}")
+                continue
+            log(f"reading {src}")
+            local_ids = set()
+            with open_maybe_gz(path) as f:
+                for _, el in ET.iterparse(f, events=("end",)):
+                    if el.tag == "channel":
+                        local_ids.add(el.get("id", ""))
+                        el.clear()
+                    elif el.tag == "programme":
+                        cid = el.get("channel", "")
+                        if cid in need and cid not in seen_ids:
+                            st, sp = el.get("start", ""), el.get("stop", "")
+                            el.set("channel", "\x01"); el.set("start", "\x02"); el.set("stop", "\x03")
+                            el.tail = "\n"
+                            progs[cid].append((st, sp, ET.tostring(el, encoding="unicode")))
+                        el.clear()
+            seen_ids |= local_ids       # first source wins for an id
+
+    def in_window(st, sp):
+        a, b = ts_minutes(st), ts_minutes(sp) if sp else None
+        return a is not None and not (hi is not None and a > hi) and not (lo is not None and b is not None and b < lo)
+
+    for n, m in maps.items():
+        path = out_dir / f"{n}.xml{'.gz' if gz else ''}"
+        out = Output(path, gz)
+        used_backup = empty = 0
+        for c in m["channels"]:
+            chosen = None
+            for i, s in enumerate(c["src"]):
+                if any(in_window(_shift(a, c["shift"]) if c["shift"] else a, _shift(b, c["shift"]) if c["shift"] and b else b)
+                       for a, b, _ in progs.get(s, ())):
+                    chosen = s
+                    used_backup += i > 0
+                    break
+            if chosen is None:
+                empty += 1
+                continue
+            out.channel(c["id"], c["names"], c["icon"])
+            cid = escape(c["id"], {'"': "&quot;"})
+            for a, b, xml in progs[chosen]:
+                if c["shift"]:
+                    a, b = _shift(a, c["shift"]), (_shift(b, c["shift"]) if b else b)
+                if not in_window(a, b):
+                    continue
+                out.fh.write("  " + xml.replace("\x01", cid).replace("\x02", a).replace("\x03", b))
+                out.programmes += 1
+        for ev in m["events"]:
+            out.channel(ev["id"], ev["names"], ev["icon"])
+            for a, b, title, desc in ev["programmes"]:
+                if not in_window(a, b):
+                    continue
+                out.fh.write(f'  <programme start="{a}" stop="{b}" channel="{escape(ev["id"], {chr(34): "&quot;"})}">\n'
+                             f'    <title lang="en">{escape(title)}</title>\n'
+                             + (f'    <desc lang="en">{escape(desc)}</desc>\n' if desc else "")
+                             + '    <category lang="en">Sports</category>\n  </programme>\n')
+                out.programmes += 1
+        out.close()
+        log(f"[{n}] map from {m['generated']}: {out.channels} guide channels, {out.programmes} programmes, "
+            f"{used_backup} on backup source, {empty} with no listings -> {path}")
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default="config/playlists.yml")
+    ap.add_argument("--only")
+    ap.add_argument("--cache", help=argparse.SUPPRESS)       # dev: pickle the parsed EPG index
+    ap.add_argument("--no-write", action="store_true", help="match and report only; skip writing the guide")
+    ap.add_argument("--mode", choices=["full", "map", "apply"], default="full",
+                    help="full: match and write guides; map: match and write maps/<name>.json; "
+                         "apply: write guides from maps/*.json (no playlist needed)")
+    ap.add_argument("--epg", help="universal EPG path or URL (overrides sources: in the config)")
+    args = ap.parse_args()
+
+    cfg = load_yaml(args.config)
+    settings = cfg.get("settings", {}) or {}
+    out_dir = ROOT / settings.get("output_dir", "epg")
+    rep_dir = ROOT / settings.get("report_dir", "reports")
+    gz = bool(settings.get("compress", True))
+    global_dec = load_yaml(cfg.get("decisions", "config/decisions.yml"))
+    al = Path(cfg.get("aliases", "config/aliases.yml"))
+    al = al if al.is_absolute() else ROOT / al
+    settings["_aliases"] = (yaml.safe_load(al.read_text(encoding="utf-8")) or []) if al.exists() else []
+
+    now = datetime.now(timezone.utc)
+    now_min = int(now.timestamp() // 60)
+    lo = now_min - int(float(settings.get("keep_past_hours", 6)) * 60)
+    hi = now_min + int(float(settings.get("max_days", 7) or 7) * 1440)
+
+    maps_dir = ROOT / settings.get("maps_dir", "maps")
+    if args.mode == "apply":
+        return apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi)
+
+    playlists = [p for p in cfg.get("playlists", []) if not args.only or p["name"] == args.only]
+    if not playlists:
+        sys.exit("no playlists configured")
+
+    with tempfile.TemporaryDirectory() as td:
+        work = Path(td)
+        sources = [args.epg] if args.epg else (cfg.get("sources") or [])
+        sources = [sources] if isinstance(sources, str) else sources
+        log("loading EPG")
+        epg_paths = []
+        for src in sources:
+            try:
+                epg_paths.append(fetch(src, work))
+            except Exception as exc:   # an optional extra source (e.g. the vendor EPG) may be unreachable
+                if not epg_paths and src == sources[0]:
+                    raise
+                log(f"EPG source skipped ({src}): {exc}")
+        import pickle
+        if args.cache and os.path.exists(args.cache):
+            with open(args.cache, "rb") as f:
+                idx = pickle.load(f)
+            idx.cfg = settings
+            idx.exclude_suffixes = {x.lower() for x in settings.get("exclude_epg_suffixes", [])} or idx.exclude_suffixes
+            idx.reindex()
+        else:
+            idx = EPGIndex(settings)
+            idx.load(epg_paths, log=log)
+            if args.cache:
+                with open(args.cache, "wb") as f:
+                    pickle.dump(idx, f, protocol=pickle.HIGHEST_PROTOCOL)
+        log(f"EPG indexed: {len(idx.channels)} channels")
+
+        outputs, summaries = [], []
+        failed, pending = [], None
+        for pl in playlists:
+            name = pl["name"]
+            try:
+                pcfg = {**settings, **(pl.get("settings") or {})}
+                log(f"[{name}] reading playlist")
+                entries = list(iter_live_entries(fetch(pl["playlist"], work)))
+                prefixes = learn_prefixes([e.name or e.tvg_name for e in entries]) | {"US", "USA"}
+                classify(entries, pcfg, prefixes)
+                parents = build_parents(entries)
+                dec = {**global_dec, **load_yaml(pl["decisions"])} if pl.get("decisions") else dict(global_dec)
+                m = Matcher(idx, pcfg, now_min)
+                log(f"[{name}] {len(entries)} live entries, {len(parents)} parents in scope - matching")
+                for i, p in enumerate(parents.values()):
+                    m.decide(p, dec)
+                    if i and i % 2000 == 0:
+                        log(f"[{name}]   pass 1: {i} parents")
+                # pass 2: learn which source families carry time-zone errors, then decide again
+                fam_stats = m.learn_families(parents.values())
+                for p in parents.values():
+                    p.status, p.epg_id, p.epg_shift, p.confidence, p.reasons, p.candidates, p.notes = \
+                        "unresolved", "", 0, "", [], [], []
+                    m.decide(p, dec)
+                log(f"[{name}] pass 2 done; unreliable source families: " +
+                    ", ".join(f"{k} {v:.0%}" for k, v in sorted(m.family_rel.items(), key=lambda x: x[1]) if v < 0.8))
+
+                # events
+                ev_progs, ev_stats, events_ok = {}, collections.Counter(), set()
+                for p in parents.values():
+                    if p.kind != "event":
+                        continue
+                    for e in p.children:
+                        progs, kind = event_programmes(e, now, pcfg)
+                        ev_stats[kind] += 1
+                        if progs:
+                            ev_progs[e.idx] = progs
+                            events_ok.add(e.idx)
+                    p.status = "resolved" if any(e.idx in events_ok for e in p.children) else "unresolved"
+                    p.confidence = "event"
+
+                assign, collisions = resolve_collisions(parents, events_ok)
+
+                if args.mode == "map":
+                    write_map(name, maps_dir, assign, ev_progs, idx, now)
+                    out = None
+                else:
+                    path = out_dir / f"{name}.xml{'.gz' if gz else ''}"
+                    out = Output(path, gz)
+                targets = collections.defaultdict(list)
+                for out_id, (t, members) in sorted(assign.items()) if out else ():
+                    p, e = members[0]
+                    names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
+                    if t[0] == "event":
+                        out.channel(out_id, names, e.logo)
+                        for s, st, title, desc in ev_progs[t[1]]:
+                            out.synthetic(out_id, s, st, title, desc)
+                    else:
+                        c = idx.channels[t[0]]
+                        out.channel(out_id, names, c.icon or e.logo)
+                        targets[t[0]].append((out_id, t[1]))
+                pending = (out, targets) if out else None
+
+                ent_scope = collections.Counter(e.scope for e in entries if e.kind != "separator")
+                stats = {
+                    "Live entries in playlist": len(entries),
+                    "US + US sports entries": ent_scope["us"],
+                    "International sports entries": ent_scope["intl_sport"],
+                    "Ignored (other international)": ent_scope["ignore"],
+                    "Parent channels (after grouping duplicates)": len(parents),
+                    "Guide identifiers written": len(assign),
+                    "Identifier collisions": len(collisions),
+                }
+                write_reports(name, rep_dir / name, idx, parents, collisions, stats, ev_stats)
+                summaries.append((name, stats))
+                if pending:
+                    outputs.append(pending)
+                pending = None
+            except Exception as exc:  # one bad playlist must not stop the others
+                log(f"[{name}] FAILED: {exc.__class__.__name__}: {exc}")
+                if pending:
+                    pending[0].fh.close()
+                    if pending[0].raw:
+                        pending[0].raw.close()
+                    os.remove(pending[0].tmp)
+                    pending = None
+                failed.append(name)
+                restore_previous(name, settings, out_dir, gz)
+
+        if args.mode == "map":
+            for name, stats in summaries:
+                log(f"[{name}] map written: {maps_dir / (name + '.json')}")
+            if failed:
+                sys.exit(f"failed playlists: {', '.join(failed)}")
+            return
+        if args.no_write:
+            for out, _ in outputs:
+                out.fh.close()
+                if out.raw:
+                    out.raw.close()
+                os.remove(out.tmp)
+            return
+        log("writing programmes")
+        stream_programmes(epg_paths, idx, outputs, (lo, hi))
+        for out, _ in outputs:
+            out.close()
+
+    for (name, stats), (out, _) in zip(summaries, outputs):
+        log(f"[{name}] {out.channels} guide channels, {out.programmes} programmes -> {out.path}")
+    if failed:
+        sys.exit(f"failed playlists: {', '.join(failed)}")
+
+
+if __name__ == "__main__":
+    main()

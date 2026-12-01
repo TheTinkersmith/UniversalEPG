@@ -1,0 +1,5 @@
+# Manual decisions, shared by every playlist. Keys are the "parent key" shown in reports/<name>/review.md.
+#   "name:espn": I206.10179.schedulesdirect.org      # use this EPG channel
+#   "name:usa network west": {id: usanetwork.us, shift: 3}
+#   "local:WSAZ": none                                # leave out of the guide
+{}

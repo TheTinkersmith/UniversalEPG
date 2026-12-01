@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# EPG curator configuration
+# ---------------------------------------------------------------------------
+# Your PC (daily, 4:00 AM): matches each playlist and writes maps/<name>.json   (--mode map)
+# GitHub (every 6 h):       builds _site/epg/<name>.xml.gz from the maps and master.xml.gz (--mode apply)
+#   -> https://thetinkersmith.github.io/UniversalEPG/epg/<name>.xml.gz
+# ${NAME} values are filled in on your PC from EPGCurator\settings.json; they are never stored here.
+# ---------------------------------------------------------------------------
+
+sources:
+  - _site/master.xml.gz          # the guide build_epg.py has just built (the PC run passes its own copy)
+
+decisions: config/decisions.yml
+aliases: config/aliases.yml
+
+settings:
+  output_dir: _site/epg          # published with the Pages site
+  report_dir: epg-reports        # match reports (PC only, not uploaded)
+  maps_dir: maps                 # channel maps (uploaded by the PC run)
+  compress: true
+  keep_past_hours: 6
+  max_days: 7
+  intl_sports: true
+  fuzzy_accept: 88
+  max_offset_hours: 12
+  event_hours: 3
+  event_lead_hours: 24
+  event_filler: false
+  exclude_epg_suffixes: [v, v2, v3, dko, rtv, vig, p13, sxm, dummy]
+
+playlists:
+  - name: golden
+    playlist: ${GOLDEN_PLAYLIST_URL}
+  - name: dino
+    playlist: ${DINO_PLAYLIST_URL}
