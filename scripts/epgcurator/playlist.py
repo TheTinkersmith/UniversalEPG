@@ -127,13 +127,22 @@ def learn_prefixes(names, min_count=5) -> set[str]:
     return {k for k, v in c.items() if v >= min_count}
 
 
+def norm_group(g: str) -> str:
+    """Group names compared without case or spacing differences (some use non-breaking spaces)."""
+    return re.sub(r"\s+", " ", (g or "").replace("\xa0", " ")).strip().upper()
+
+
 def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
     us_tags = {t.upper() for t in cfg.get("us_tags", ["US", "USA"])}
+    excluded = {norm_group(g) for g in (cfg.get("exclude_groups") or [])}
     sport_re = re.compile(cfg.get("sport_regex") or DEFAULT_SPORT_RE, re.I)
     include_intl_sports = cfg.get("intl_sports", True)
 
     for e in entries:
         raw = e.name or e.tvg_name
+        if excluded and norm_group(e.group) in excluded:
+            e.kind, e.scope = "excluded", "ignore"
+            continue
         if SEPARATOR_RE.match(raw) or not raw.strip():
             e.kind, e.scope = "separator", "ignore"
             continue
