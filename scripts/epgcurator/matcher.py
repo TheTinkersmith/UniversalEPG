@@ -366,12 +366,21 @@ class Matcher:
                 p.status, p.reasons = "skipped", ["decisions.yml: skip"]
                 return
             uid = user["id"] if isinstance(user, dict) else str(user)
+            backups = [str(b) for b in (user.get("backups") or [])] if isinstance(user, dict) else []
+            if uid not in self.idx.channels and backups:
+                # a feed can be missing from one Universal EPG build; keep the chosen IDs in order -
+                # the guide build uses the first one that has listings at that time
+                p.status, p.epg_id, p.confidence = "user", uid, "user"
+                p.epg_shift = int(user.get("shift", 0))
+                p.user_backups = backups
+                p.reasons = ["decisions.yml (primary listing missing from this Universal EPG build)"]
+                return
             if uid in self.idx.channels:
                 p.status, p.epg_id, p.confidence = "user", uid, "user"
                 p.epg_shift = int(user.get("shift", 0)) if isinstance(user, dict) else p.shift
                 p.reasons = ["decisions.yml"]
                 if isinstance(user, dict):
-                    p.user_backups = [str(b) for b in (user.get("backups") or []) if str(b) in self.idx.channels]
+                    p.user_backups = backups
                 return
             p.reasons.append(f"decisions.yml id '{uid}' not in EPG - matched automatically")
 

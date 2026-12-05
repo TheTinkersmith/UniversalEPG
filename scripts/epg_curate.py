@@ -346,7 +346,8 @@ def write_map(name, maps_dir, assign, ev_progs, idx, now):
                              "blocks": p.blocks})
             continue
         src = [t[0]] + backup_ids(p, t[0])
-        channels.append({"id": out_id, "names": names, "icon": idx.channels[t[0]].icon or e.logo,
+        ch = idx.channels.get(t[0])
+        channels.append({"id": out_id, "names": names, "icon": (ch.icon if ch else "") or e.logo,
                          "src": src, "shift": t[1], "key": p.key})
     maps_dir.mkdir(parents=True, exist_ok=True)
     data = {"playlist": name, "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
@@ -595,8 +596,8 @@ def main():
                         for s, st, title, desc in ev_progs[t[1]]:
                             out.synthetic(out_id, s, st, title, desc)
                     else:
-                        c = idx.channels[t[0]]
-                        out.channel(out_id, names, c.icon or e.logo)
+                        c = idx.channels.get(t[0])
+                        out.channel(out_id, names, (c.icon if c else "") or e.logo)
                         targets[t[0]].append((out_id, t[1]))
                 pending = (out, targets) if out else None
 
