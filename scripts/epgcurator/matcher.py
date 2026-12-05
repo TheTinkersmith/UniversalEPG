@@ -53,6 +53,8 @@ class Parent:
     reasons: list = field(default_factory=list)
     notes: list = field(default_factory=list)
     candidates: list = field(default_factory=list)   # dicts for the report
+    blocks: dict | None = None                         # decisions.yml {blocks: {title, desc}}: generic 3-hour listings
+    user_backups: list = field(default_factory=list)   # decisions.yml {id, backups: [...]}
 
 
 def build_parents(entries) -> dict[str, Parent]:
@@ -353,6 +355,12 @@ class Matcher:
     # ------------------------------------------------------------ decision
     def decide(self, p: Parent, decisions: dict):
         user = decisions.get(p.key)
+        if isinstance(user, dict) and user.get("blocks"):
+            b = user["blocks"]
+            p.status, p.confidence, p.reasons = "blocks", "user", ["decisions.yml: 3-hour blocks"]
+            title = b.get("title") or (p.names[0] if p.names else p.key)
+            p.blocks = {"title": str(title), "desc": str(b.get("desc") or "")}
+            return
         if user is not None:
             if user in (None, "", "none", "skip") or (isinstance(user, dict) and user.get("id") in (None, "", "none")):
                 p.status, p.reasons = "skipped", ["decisions.yml: skip"]
@@ -362,6 +370,8 @@ class Matcher:
                 p.status, p.epg_id, p.confidence = "user", uid, "user"
                 p.epg_shift = int(user.get("shift", 0)) if isinstance(user, dict) else p.shift
                 p.reasons = ["decisions.yml"]
+                if isinstance(user, dict):
+                    p.user_backups = [str(b) for b in (user.get("backups") or []) if str(b) in self.idx.channels]
                 return
             p.reasons.append(f"decisions.yml id '{uid}' not in EPG - matched automatically")
 

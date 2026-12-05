@@ -77,6 +77,14 @@ def stream_programmes(paths, idx, outputs, window):
                     continue
                 cid = el.get("channel", "")
                 if cid in wanted and idx.channels[cid].src == src_no:
+                    t = el.find("title")
+                    if t is None or not (t.text or "").strip():   # some sources list the episode only in <desc>
+                        d = (el.findtext("desc") or "").strip().split("\n")[0]
+                        if t is None:
+                            t = ET.Element("title")
+                            el.insert(0, t)
+                        t.set("lang", "en")
+                        t.text = d[:120] or (idx.channels[cid].names or ["On air"])[0]
                     start, stop = el.get("start", ""), el.get("stop", "")
                     for out, targets in outputs:
                         for out_id, shift in targets.get(cid, ()):

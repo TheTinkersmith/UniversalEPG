@@ -94,7 +94,7 @@ def load_source(path, source, cfg, metadata, begin, end):
             programmes[cid].append((start, stop, elem))
     return channels, programmes
 
-def merge(channels, schedules, new_channels, new_programmes):
+def merge(channels, schedules, new_channels, new_programmes, per_channel=None):
     accepted_count = rejected_overlap_count = 0
     rejected_overlap_seconds = 0
     for cid, rows in new_programmes.items():
@@ -114,6 +114,7 @@ def merge(channels, schedules, new_channels, new_programmes):
                 continue
             starts.insert(i,start); accepted.insert(i,(start,stop,elem))
             accepted_count += 1
+            if per_channel is not None: per_channel[cid] += 1
         if accepted:
             channels.setdefault(cid, new_channels[cid])
     return accepted_count, rejected_overlap_count, rejected_overlap_seconds
@@ -124,6 +125,7 @@ def build(config='sources.json', output='_site'):
     begin = now - dt.timedelta(days=cfg['days_back']); end = now + dt.timedelta(days=cfg['days_ahead'])
     channels, schedules = {}, defaultdict(list)
     report = []
+    provenance = defaultdict(dict)   # channel id -> {source name: programmes accepted} (published as channel-sources.json.gz)
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'download'
         fetch(API, p)
@@ -135,7 +137,9 @@ def build(config='sources.json', output='_site'):
                 ch, pg = load_source(p, source, cfg, metadata, begin, end)
                 count = sum(map(len,pg.values()))
                 if not count: raise ValueError('No current matching programmes')
-                added, rejected, overlap_seconds = merge(channels, schedules, ch, pg)
+                per = defaultdict(int)
+                added, rejected, overlap_seconds = merge(channels, schedules, ch, pg, per)
+                for cid, n in per.items(): provenance[cid][source['name']] = n
                 report.append(f"{source['name']}: {len(ch)} selected channels; {count} programmes in date window; {added} accepted; {rejected} rejected for overlap ({overlap_seconds:,} overlapping seconds)")
             except Exception as exc:
                 report.append(f"{source['name']}: FAILED ({exc})")
@@ -153,6 +157,8 @@ def build(config='sources.json', output='_site'):
     # Validate generated gzip and XML before Pages upload.
     parsed = sum(1 for e in read_xml(out/'master.xml.gz') if e.tag == 'programme')
     if parsed != total: raise RuntimeError('Output validation failed')
+    with gzip.open(out/'channel-sources.json.gz','wt',encoding='utf-8') as f:
+        json.dump({cid: provenance[cid] for cid in sorted(channels) if cid in provenance}, f, ensure_ascii=False, separators=(',',':'))
     summary = f'Generated {now.isoformat()}: {len(channels)} channel IDs; {total} programmes; {(out/"master.xml.gz").stat().st_size:,} bytes.'
     print(summary, *report, sep='\n')
     # Only the guide is a feed; the small landing page supplies provenance and links.

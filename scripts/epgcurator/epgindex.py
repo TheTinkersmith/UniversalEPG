@@ -140,6 +140,8 @@ class EPGIndex:
                             if s is not None:
                                 t = el.find("title")
                                 title = t.text if t is not None and t.text else ""
+                                if not title.strip():   # same fallback the writer uses: first line of <desc>
+                                    title = (el.findtext("desc") or "").strip().split("\n")[0]
                                 ch.starts.append(s)
                                 ch.stops.append(e if e and e > s else s + 30)
                                 if is_placeholder_title(title):

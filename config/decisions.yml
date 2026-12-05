@@ -2,4 +2,30 @@
 #   "name:espn": I206.10179.schedulesdirect.org      # use this EPG channel
 #   "name:usa network west": {id: usanetwork.us, shift: 3}
 #   "local:WSAZ": none                                # leave out of the guide
-{}
+"name:beach tv panama city": BEACHTVWPCTDT.us          # Beach TV WPCT Panama City (universal EPG)
+"name:shout factory tv": ShoutTV.us                     # Shout! Factory TV is listed as "Shout! TV"
+"name:latin kanal d drama": 639751f81a36b400072b8f5a    # Pluto TV "Vive Kanal D Drama"
+"name:asian sony set": SET.us                           # Sony Entertainment Television (US feed)
+"name:travel and adventure": Travel+Adventure.us
+"name:intervention": USBD3500040WX                      # Samsung TV Plus "Intervention by A&E"
+"name:spongebob squarepants universe": SpongeBobUniverse.paramount+
+"name:nostalgic hits": NostalgicHits.paramount+
+"name:reality tv shores": RealityTV:Shores.paramount+
+"local:KMBC:metv": MeTV.us                              # national MeTV schedule
+#   "name:x": {id: EPGID, backups: [ID2, ID3]}            # manual match with backup listings
+#   "name:x": {blocks: {title: "Show", desc: "..."}}      # no real guide exists: generic 3-hour listings
+# --- AM | USA | ENTERTAINMENT review, Dec 5 2026
+"name:cozi tv": {id: "WNBC Cozi TV.us", backups: ["WCAU Cozi TV.us", "WYOU COZI TV.us"]}   # stream follows WNBC NY COZI
+"name:family movie classics fmc": "464808"                # EPG.pw "Family Movie Classics" (The Lone Ranger)
+"name:oxygen true crime archives": {id: "99951466", backups: ["654930a8346f420008d3b0b8", "6a1610bebdf296985fd95603-6467891c73e5e029428f0e18"]}   # Xumo, Pluto, Plex
+"name:so yummy": {id: "ca27e73ea5315dd59ad7a75feff46b25", backups: ["6a1610bebdf296985fd95603-66a2818ce1a2934adfe851e5"]}   # stream plays Paws & Claws (Roku, Plex)
+"name:star trek": "695c32e61ca20bb8ca802eb9"              # Pluto US "Star Trek: The Next Generation"
+"name:adult swim east": {id: "cartoonnetworkadultswim.us", backups: ["I296.12131.schedulesdirect.org", "cartoonnetwork.us"]}   # cable Cartoon Network / Adult Swim
+"name:amc presents": {id: "StoriesbyAMC.us", backups: ["99991622", "StoriesByAMC_Prime.us"]}   # AMC Presents is now Stories by AMC
+"name:bosch": {blocks: {title: "Bosch", desc: "Bosch episodes, 24/7"}}
+"name:drone tv": {blocks: {title: "Drone TV", desc: "Drone and aerial footage from around the world, 24/7"}}
+"name:hgptv": {blocks: {title: "HGPTV", desc: "Guyana news and entertainment channel (Channel 16)"}}
+"name:historias de amor": {blocks: {title: "Historias de Amor", desc: "Spanish-language romance movies and telenovelas, 24/7"}}
+"name:horror hub": {blocks: {title: "Horror Hub", desc: "Horror movies and series, 24/7"}}
+"name:insight": {blocks: {title: "Insight TV", desc: "Adventure, lifestyle and extreme-sports programs filmed in 4K, 24/7"}}
+"name:rupaul s drag race": {blocks: {title: "RuPaul's Drag Race", desc: "RuPaul's Drag Race episodes, 24/7"}}

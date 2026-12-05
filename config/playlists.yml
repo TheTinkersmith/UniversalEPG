@@ -9,6 +9,13 @@
 
 sources:
   - _site/master.xml.gz          # the guide build_epg.py has just built (the PC run passes its own copy)
+  # extra free-streaming (FAST) guides used only for the curated EPGs; the universal EPG is not changed
+  - https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Roku/all.xml.gz
+  - https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/PlutoTV/all.xml.gz
+  - https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/Plex/all.xml.gz
+  - https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/tubi_epg.xml
+  - https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/main/playlists/xumo_epg.xml.gz
+  - https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/SamsungTVPlus/all.xml.gz
 
 decisions: config/decisions.yml
 aliases: config/aliases.yml

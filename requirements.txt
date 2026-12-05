@@ -2,3 +2,4 @@ pyyaml>=6.0
 rapidfuzz>=3.0
 numpy>=1.24
 tzdata
+openpyxl>=3.1

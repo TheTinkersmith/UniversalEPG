@@ -111,6 +111,8 @@ def resolve_collisions(parents, events_ok):
             if p.kind == "event":
                 if e.idx in events_ok:
                     targets.setdefault(("event", e.idx), []).append((p, e))
+            elif p.status == "blocks":
+                targets.setdefault(("blocks", p.key), []).append((p, e))
             elif p.epg_id and p.status not in ("unresolved", "skipped"):
                 targets.setdefault((p.epg_id, p.epg_shift), []).append((p, e))
         if not targets:
@@ -285,6 +287,48 @@ def write_reports(name, rdir: Path, idx, parents, collisions, stats, ev_stats):
 
 # ---------------------------------------------------------------- maps (local matching -> GitHub)
 
+def block_times(lo, hi, hours=3, tz="America/New_York"):
+    """Generic listing slots aligned to 12/3/6/9 o'clock local time, covering minutes lo..hi (UTC epoch minutes)."""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tz)
+    start = datetime.fromtimestamp(lo * 60, timezone.utc).astimezone(z)
+    start = start.replace(minute=0, second=0, microsecond=0, hour=start.hour - start.hour % hours)
+    end = datetime.fromtimestamp(hi * 60, timezone.utc)
+    out, cur = [], start
+    while cur.astimezone(timezone.utc) < end:
+        nxt = (cur + timedelta(hours=hours)).astimezone(z)       # wall-clock aware across DST changes
+        nxt = nxt.replace(hour=nxt.hour - nxt.hour % hours, minute=0)
+        if nxt <= cur:
+            nxt = cur + timedelta(hours=hours)
+        out.append((cur.astimezone(timezone.utc), nxt.astimezone(timezone.utc)))
+        cur = nxt
+    return out
+
+
+def backup_ids(p, primary):
+    """Other feeds that agreed with the chosen one (the guide falls back to them automatically)."""
+    if getattr(p, "user_backups", None):
+        return list(p.user_backups)
+    if p.feed == "west":
+        return []
+    return [c["id"] for c in p.candidates
+            if c["id"] != primary and c["group"] == 0 and c["offset"] == 0 and not c.get("dummy")][:2]
+
+
+def load_provenance(path):
+    import json
+    if not path or not os.path.exists(path):
+        return {}
+    try:
+        from epgcurator.epgindex import open_maybe_gz
+        with open_maybe_gz(path) as f:
+            return json.loads(f.read().decode("utf-8"))
+    except Exception as exc:
+        log(f"provenance not read ({exc})")
+        return {}
+
+
 def write_map(name, maps_dir, assign, ev_progs, idx, now):
     """Static associations for one playlist: guide id -> universal EPG channel(s), plus event listings."""
     import json
@@ -297,10 +341,11 @@ def write_map(name, maps_dir, assign, ev_progs, idx, now):
                            "programmes": [[s.strftime("%Y%m%d%H%M%S +0000"), st.strftime("%Y%m%d%H%M%S +0000"), title, desc]
                                           for s, st, title, desc in ev_progs[t[1]]]})
             continue
-        src = [t[0]]
-        if p.feed != "west":   # backups: other feeds that agreed with the chosen one
-            src += [c["id"] for c in p.candidates
-                    if c["id"] != t[0] and c["group"] == 0 and c["offset"] == 0 and not c.get("dummy")][:2]
+        if t[0] == "blocks":
+            channels.append({"id": out_id, "names": names, "icon": e.logo, "src": [], "shift": 0, "key": p.key,
+                             "blocks": p.blocks})
+            continue
+        src = [t[0]] + backup_ids(p, t[0])
         channels.append({"id": out_id, "names": names, "icon": idx.channels[t[0]].icon or e.logo,
                          "src": src, "shift": t[1], "key": p.key})
     maps_dir.mkdir(parents=True, exist_ok=True)
@@ -327,10 +372,12 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
             log(f"[{n}] no map yet ({f}); skipped")
     if not maps:
         sys.exit("no maps found")
-    need = {s for m in maps.values() for c in m["channels"] for s in c["src"]}
+    need = {s for m in maps.values() for c in m["channels"] for s in c.get("src", [])}
     progs = collections.defaultdict(list)    # epg id -> [(start, stop, xml with placeholders)]
-    sources = [args.epg] if args.epg else (cfg.get("sources") or [])
-    sources = [sources] if isinstance(sources, str) else sources
+    sources = cfg.get("sources") or []
+    sources = [sources] if isinstance(sources, str) else list(sources)
+    if args.epg:
+        sources = [args.epg] + sources[1:]
     with tempfile.TemporaryDirectory() as td:
         seen_ids = set()
         for src in sources:
@@ -365,6 +412,11 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
         out = Output(path, gz)
         used_backup = empty = 0
         for c in m["channels"]:
+            if c.get("blocks"):
+                out.channel(c["id"], c["names"], c["icon"])
+                for s, st in block_times(lo, hi):
+                    out.synthetic(c["id"], s, st, c["blocks"]["title"], c["blocks"].get("desc", ""), "Entertainment")
+                continue
             chosen = None
             for i, s in enumerate(c["src"]):
                 if any(in_window(_shift(a, c["shift"]) if c["shift"] else a, _shift(b, c["shift"]) if c["shift"] and b else b)
@@ -411,6 +463,9 @@ def main():
                     help="full: match and write guides; map: match and write maps/<name>.json; "
                          "apply: write guides from maps/*.json (no playlist needed)")
     ap.add_argument("--epg", help="universal EPG path or URL (overrides sources: in the config)")
+    ap.add_argument("--workbook", action="append", default=[], metavar="NAME=PATH",
+                    help="map mode: also write the master workbook (.xlsx) for playlist NAME")
+    ap.add_argument("--provenance", help="channel-sources.json(.gz) from the Universal EPG build (feed names per channel)")
     args = ap.parse_args()
 
     cfg = load_yaml(args.config)
@@ -419,6 +474,8 @@ def main():
     rep_dir = ROOT / settings.get("report_dir", "reports")
     gz = bool(settings.get("compress", True))
     global_dec = load_yaml(cfg.get("decisions", "config/decisions.yml"))
+    workbooks = dict(w.split("=", 1) for w in args.workbook)
+    provenance = load_provenance(args.provenance)
     al = Path(cfg.get("aliases", "config/aliases.yml"))
     al = al if al.is_absolute() else ROOT / al
     settings["_aliases"] = (yaml.safe_load(al.read_text(encoding="utf-8")) or []) if al.exists() else []
@@ -438,13 +495,16 @@ def main():
 
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
-        sources = [args.epg] if args.epg else (cfg.get("sources") or [])
-        sources = [sources] if isinstance(sources, str) else sources
+        sources = cfg.get("sources") or []
+        sources = [sources] if isinstance(sources, str) else list(sources)
+        if args.epg:   # --epg replaces the first source (the universal EPG); extra sources still load
+            sources = [args.epg] + sources[1:]
         log("loading EPG")
-        epg_paths = []
+        epg_paths, src_used = [], []
         for src in sources:
             try:
                 epg_paths.append(fetch(src, work))
+                src_used.append(expand(src) if not args.epg or src != sources[0] else src)
             except Exception as exc:   # an optional extra source (e.g. the vendor EPG) may be unreachable
                 if not epg_paths and src == sources[0]:
                     raise
@@ -510,6 +570,15 @@ def main():
                 if args.mode == "map":
                     write_map(name, maps_dir, assign, ev_progs, idx, now)
                     out = None
+                    wb_path = workbooks.get(name)
+                    if wb_path:
+                        try:
+                            from epgcurator.workbook import write_workbook
+                            n_tabs = write_workbook(wb_path, name, entries, parents, assign, events_ok, idx, src_used,
+                                                    provenance, dec, backup_ids, now)
+                            log(f"[{name}] master workbook written ({n_tabs} group tabs): {wb_path}")
+                        except Exception as exc:   # e.g. the file is open in Excel - the guide still updates
+                            log(f"[{name}] master workbook NOT updated: {exc.__class__.__name__}: {exc}")
                 else:
                     path = out_dir / f"{name}.xml{'.gz' if gz else ''}"
                     out = Output(path, gz)
@@ -517,7 +586,11 @@ def main():
                 for out_id, (t, members) in sorted(assign.items()) if out else ():
                     p, e = members[0]
                     names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
-                    if t[0] == "event":
+                    if t[0] == "blocks":
+                        out.channel(out_id, names, e.logo)
+                        for s, st in block_times(lo, hi):
+                            out.synthetic(out_id, s, st, p.blocks["title"], p.blocks.get("desc", ""), "Entertainment")
+                    elif t[0] == "event":
                         out.channel(out_id, names, e.logo)
                         for s, st, title, desc in ev_progs[t[1]]:
                             out.synthetic(out_id, s, st, title, desc)
