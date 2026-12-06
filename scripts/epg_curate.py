@@ -408,6 +408,7 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
         a, b = ts_minutes(st), ts_minutes(sp) if sp else None
         return a is not None and not (hi is not None and a > hi) and not (lo is not None and b is not None and b < lo)
 
+    now_m = int(datetime.now(timezone.utc).timestamp() // 60)
     for n, m in maps.items():
         path = out_dir / f"{n}.xml{'.gz' if gz else ''}"
         out = Output(path, gz)
@@ -418,24 +419,53 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
                 for s, st in block_times(lo, hi):
                     out.synthetic(c["id"], s, st, c["blocks"]["title"], c["blocks"].get("desc", ""), "Entertainment")
                 continue
-            chosen = None
+            # every source's listings inside the window (shifted); pick the source that covers the next
+            # 24 h best, then fill its holes from the other sources (listings that don't overlap)
+            cands = []
             for i, s in enumerate(c["src"]):
-                if any(in_window(_shift(a, c["shift"]) if c["shift"] else a, _shift(b, c["shift"]) if c["shift"] and b else b)
-                       for a, b, _ in progs.get(s, ())):
-                    chosen = s
-                    used_backup += i > 0
-                    break
-            if chosen is None:
+                items = []
+                for a, b, xml in progs.get(s, ()):
+                    if c["shift"]:
+                        a, b = _shift(a, c["shift"]), (_shift(b, c["shift"]) if b else b)
+                    if not in_window(a, b):
+                        continue
+                    am = ts_minutes(a)
+                    bm = ts_minutes(b) if b else None
+                    if am is None:
+                        continue
+                    items.append((am, bm if bm and bm > am else am + 30, a, b, xml))
+                if items:
+                    cands.append((i, s, items))
+            if not cands:
                 empty += 1
                 continue
+
+            def covered(items, s0, s1):
+                tot, end = 0, s0
+                for am, bm, *_ in sorted(items):
+                    a0, b0 = max(am, end), min(bm, s1)
+                    if b0 > a0:
+                        tot += b0 - a0
+                        end = b0
+                return tot
+
+            best = max(cands, key=lambda x: (covered(x[2], now_m, now_m + 1440),
+                                             covered(x[2], lo, hi if hi else now_m + 10080), -x[0]))
+            used_backup += best[0] > 0
+            final = list(best[2])
+            spans = sorted((am, bm) for am, bm, *_ in final)
+            for i, s, items in cands:
+                if s == best[1]:
+                    continue
+                for it in items:
+                    if not any(it[0] < b0 and a0 < it[1] for a0, b0 in spans):
+                        final.append(it)
+                        spans.append((it[0], it[1]))
+            final.sort(key=lambda x: x[0])
             out.channel(c["id"], c["names"], c["icon"])
             cid = escape(c["id"], {'"': "&quot;"})
-            for a, b, xml in progs[chosen]:
-                if c["shift"]:
-                    a, b = _shift(a, c["shift"]), (_shift(b, c["shift"]) if b else b)
-                if not in_window(a, b):
-                    continue
-                out.fh.write("  " + xml.replace("\x01", cid).replace("\x02", a).replace("\x03", b))
+            for am, bm, a, b, xml in final:
+                out.fh.write("  " + xml.replace("\x01", cid).replace("\x02", a).replace("\x03", b or ""))
                 out.programmes += 1
         for ev in m["events"]:
             out.channel(ev["id"], ev["names"], ev["icon"])

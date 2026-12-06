@@ -133,7 +133,14 @@ def build(config='sources.json', output='_site'):
         for source in cfg['sources']:
             if not source.get('enabled'): continue
             try:
-                fetch(source['url'], p)
+                t0 = dt.datetime.now(UTC)
+                print(f"{t0:%Y-%m-%d %H:%M:%S} UTC  start  {source['name']}  {source['url']}", flush=True)
+                try:
+                    fetch(source['url'], p)
+                finally:
+                    t1 = dt.datetime.now(UTC)
+                    size = p.stat().st_size if p.exists() else 0
+                    print(f"{t1:%Y-%m-%d %H:%M:%S} UTC  done   {source['name']}  {(t1 - t0).total_seconds():.0f}s  {size:,} bytes", flush=True)
                 ch, pg = load_source(p, source, cfg, metadata, begin, end)
                 count = sum(map(len,pg.values()))
                 if not count: raise ValueError('No current matching programmes')
