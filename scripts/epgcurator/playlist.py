@@ -140,6 +140,7 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
     include_intl_sports = cfg.get("intl_sports", True)
     relay_groups = {norm_group(g) for g in (cfg.get("relay_groups") or [])}
     event_groups = {norm_group(g) for g in (cfg.get("event_groups") or [])}
+    own_groups = {norm_group(g) for g in (cfg.get("own_groups") or [])}
 
     for e in entries:
         raw = e.name or e.tvg_name
@@ -175,6 +176,8 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
         else:
             e.region = ""
 
+        if own_groups and norm_group(e.group) in own_groups:
+            e.region = "us"     # group brought into the guide; keys are made group-specific after the loop
         e.sport = bool(sport_re.search(e.group) or sport_re.search(raw))
         if e.region == "us":
             e.scope = "us"
@@ -248,3 +251,8 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
         e.shift = ts
         region = "" if e.region == "us" else f"{e.region or 'intl'}:"
         e.key = f"name:{region}{k}" + (f" +{ts}h" if ts else "")
+
+    if own_groups:      # keys like "group:vip christmas:movies" so decisions never touch same-named channels elsewhere
+        for e in entries:
+            if e.key and e.kind not in ("separator", "excluded", "event") and norm_group(e.group) in own_groups:
+                e.key = f"group:{norm_group(e.group).lower()}:{e.key.split(':', 1)[1]}"

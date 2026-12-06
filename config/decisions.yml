@@ -37,4 +37,25 @@
 "relay:fox": {id: "wnyw.us", backups: ["FOXWNYW.us"]}                     # WNYW New York
 "relay:nbc": {id: "NBCWNBC.us", backups: ["wnbc.us", "wnbcdt.us"]}        # WNBC New York
 "relay:cw": {id: "wpix.us", backups: ["CWWPIX.us"]}                       # WPIX New York (CW)
+"relay:cbssn": {id: "I221.59250.schedulesdirect.org", backups: ["I221.16365.schedulesdirect.org", "cbssportsnetworkusa.us", "CBSSN.us"]}   # CBS Sports Network
 "relay:big ten network alt": {id: "bigtennetwork.us", backups: ["I610.56783.schedulesdirect.org", "I610.58321.schedulesdirect.org"]}   # alternate feed of Big Ten Network: standard BTN guide
+# --- VIP | CHRISTMAS, Dec 5 2026 (group brought in via own_groups in playlists.yml)
+"group:vip | christmas:christmas plus": "6a1610bebdf296985fd95603-634700569d64afa6830d1521"   # Plex "Christmas Plus"
+"group:vip | christmas:great light fight": {id: "66fabb00d8eb45000862415c", backups: ["6a1610bebdf296985fd95603-64b7139c8ec13d5dcb7e6bb2"]}   # Pluto, Plex "The Great Christmas Light Fight"
+"group:vip | christmas:vevo best hits": {id: "6334a3ffdc283500076acf92", backups: ["769e266524ce5f0bb8742fba8d04b242", "US370001793"]}   # plays old Christmas videos: Vevo Holiday (Pluto, Roku, Samsung)
+"group:vip | christmas:cartoons": {blocks: {title: "Christmas Cartoons", desc: "Christmas cartoons and animated holiday movies, 24/7"}}
+"group:vip | christmas:movies": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7"}}
+"group:vip | christmas:nailed it holiday": {blocks: {title: "Nailed It! Holiday!", desc: "Nailed It! Holiday! episodes, 24/7"}}
+"group:vip | christmas:holiday wars": {blocks: {title: "Holiday Wars", desc: "Holiday Wars episodes, 24/7"}}
+"group:vip | christmas:cookie challenge": {blocks: {title: "Christmas Cookie Challenge", desc: "Christmas Cookie Challenge episodes, 24/7"}}
+"group:vip | christmas:holiday yule log": {blocks: {title: "Holiday Yule Log", desc: "Crackling yule log with holiday music, 24/7"}}
+"group:vip | christmas:christmas 1": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: The Santa Clause)"}}
+"group:vip | christmas:christmas 2": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: a Melissa Joan Hart Nutcracker movie)"}}
+"group:vip | christmas:christmas 3": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: a Muppets Christmas movie)"}}
+"group:vip | christmas:christmas 4": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: a Jonathan Taylor Thomas Christmas movie)"}}
+"group:vip | christmas:christmas 5": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: Rudolph and Frosty's Christmas in July)"}}
+"group:vip | christmas:christmas 6": {blocks: {title: "Christmas Movies & Cartoons", desc: "Christmas movies and cartoons, 24/7 (on Dec 5: a Donald Duck Christmas cartoon, then Olaf's Frozen Adventure)"}}
+"group:vip | christmas:christmas 7": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: Christmas with the Kranks)"}}
+"group:vip | christmas:christmas 8": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: The Road Home for Christmas)"}}
+"group:vip | christmas:christmas 9": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: an older black-and-white Christmas Eve movie)"}}
+"group:vip | christmas:christmas 10": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: Christmas in Tune)"}}
