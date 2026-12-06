@@ -29,3 +29,12 @@
 "name:horror hub": {blocks: {title: "Horror Hub", desc: "Horror movies and series, 24/7"}}
 "name:insight": {blocks: {title: "Insight TV", desc: "Adventure, lifestyle and extreme-sports programs filmed in 4K, 24/7"}}
 "name:rupaul s drag race": {blocks: {title: "RuPaul's Drag Race", desc: "RuPaul's Drag Race episodes, 24/7"}}
+"name:starz encore west": none                          # shares tvg-id starzencorewesterns.us; user hides it so Starz Encore Westerns gets the guide
+# --- AM | USA | NCAAF, Dec 5 2026: "NCAAF 01 : ESPN" slots relay regular channels (relay_groups in playlists.yml);
+#     cable networks match by name; broadcast networks use the New York flagship stations
+"relay:abc": {id: "wabcdt.us", backups: ["wabc.us", "ABCWABC.us"]}        # WABC New York
+"relay:cbs": {id: "CBSWCBS.us", backups: ["wcbs.us", "wcbsdt.us"]}        # WCBS New York
+"relay:fox": {id: "wnyw.us", backups: ["FOXWNYW.us"]}                     # WNYW New York
+"relay:nbc": {id: "NBCWNBC.us", backups: ["wnbc.us", "wnbcdt.us"]}        # WNBC New York
+"relay:cw": {id: "wpix.us", backups: ["CWWPIX.us"]}                       # WPIX New York (CW)
+"relay:big ten network alt": {id: "bigtennetwork.us", backups: ["I610.56783.schedulesdirect.org", "I610.58321.schedulesdirect.org"]}   # alternate feed of Big Ten Network: standard BTN guide

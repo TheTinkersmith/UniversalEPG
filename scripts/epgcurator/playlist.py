@@ -14,6 +14,7 @@ SEPARATOR_RE = re.compile(r"^\s*(?:[#=*~\-_]{3,}|\.{3,})")
 EVENT_PAREN_RE = re.compile(r"^(?:[A-Z]{2,3}\s*)?\((?P<svc>[^()|]*?)\s+(?P<num>\d{1,4})\)\s*\|\s*(?P<evt>.*)$")  # "US (ESPN+ 001) | ..."
 EVENT_SLOT_RE = re.compile(r"^(?P<svc>[A-Z][A-Z0-9+ ]{1,20}?)\s*\|\s*(?P<num>\d{1,3})\s*-\s*(?P<evt>.*)$")  # "NHL | 01 - 1pm A @ B"
 EVENT_RE = re.compile(r"^(?P<svc>.*?)\s*(?P<num>\d{1,4})\s*(?:(?:u|f)?hd|sd|hevc)?\s*:\s*(?P<evt>.*)$", re.I)
+RELAY_TEXT_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+&'. ]{1,40}$")   # a bare channel name, no time or matchup
 LOOP_RE = re.compile(r"24/7|on[- ]demand|\binfo\s*(?:hd|fhd)?\s*$|\bpremiere\s+\d|\bser(?:ies|eis)\b\s*\d|\breplay\b|\b(?:movies?|originals|series|shows?)\s+\d+\b|cinemania", re.I)
 TEAM_RE = re.compile(r"^(?P<lg>NFL|NBA|NHL|MLB|AHL|MLS|WNBA|NWSL|NCAAF|NCAAB|MILB)\s+TEAMS?\s*[-:]\s*(?P<team>.+)$", re.I)
 LEADING_CALL_RE = re.compile(r"^([KW][A-Z]{2,3})(?:-?(?:DT|TV|LD|CD))?(\d{0,2})(?:\s+(\d+\w*))?\b")
@@ -137,6 +138,8 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
     excluded = {norm_group(g) for g in (cfg.get("exclude_groups") or [])}
     sport_re = re.compile(cfg.get("sport_regex") or DEFAULT_SPORT_RE, re.I)
     include_intl_sports = cfg.get("intl_sports", True)
+    relay_groups = {norm_group(g) for g in (cfg.get("relay_groups") or [])}
+    event_groups = {norm_group(g) for g in (cfg.get("event_groups") or [])}
 
     for e in entries:
         raw = e.name or e.tvg_name
@@ -145,6 +148,13 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
             continue
         if SEPARATOR_RE.match(raw) or not raw.strip():
             e.kind, e.scope = "separator", "ignore"
+            continue
+        if event_groups and norm_group(e.group) in event_groups:
+            # whole group is event slots titled "VIP - A @ B DEC 5 - 6:00 PM ET / 11:00 PM UK"
+            text = re.sub(r"^\s*[A-Za-z]{2,4}\s*-\s*", "", strip_decor(raw)).strip()
+            e.kind, e.scope, e.region, e.sport, e.clean = "event", "us", "us", True, text
+            e.event = {"service": e.group.split("|")[-1].strip().title(), "num": e.idx, "text": text}
+            e.key = f"event:{e.idx}"
             continue
 
         # ---- region: name prefix tag first, then group tokens, then tvg-id suffix
@@ -180,6 +190,14 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
         # ---- kind
         ev = (EVENT_PAREN_RE.match(strip_decor(raw).strip()) or EVENT_SLOT_RE.match(strip_decor(raw).strip())
               or EVENT_RE.match(clean))
+        if ev and ev.group("svc").strip() and relay_groups and norm_group(e.group) in relay_groups \
+                and RELAY_TEXT_RE.match(ev.group("evt").strip()):
+            # "NCAAF 01 : ESPN" -- a numbered slot that relays a regular channel: match it as that channel
+            # (own parent key, so decisions for these slots don't touch the regular channel)
+            e.clean = ev.group("evt").strip()
+            e.kind = "linear"
+            e.key = "relay:" + re.sub(r"[^a-z0-9+]+", " ", e.clean.lower()).strip()
+            continue
         if ev and ev.group("svc").strip():
             e.kind = "event"
             e.event = {"service": ev.group("svc").strip(), "num": int(ev.group("num")), "text": ev.group("evt").strip()}

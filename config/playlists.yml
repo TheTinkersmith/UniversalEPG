@@ -39,6 +39,10 @@ playlists:
   - name: golden
     playlist: ${GOLDEN_PLAYLIST_URL}
     settings:
+      relay_groups:            # numbered slots named after a regular channel ("NCAAF 01 : ESPN") get that channel's guide
+        - "AM | USA | NCAAF"
+      event_groups:            # every channel is an event slot named "A @ B DEC 5 - 6:00 PM ET / ..." (title and time read from the name)
+        - "VIP | GOLDEN EVENTS"
       exclude_groups:          # groups left out of this guide (still in the universal EPG)
         - "AF | AFRICA"
         - "AF | C+ AFRICA"

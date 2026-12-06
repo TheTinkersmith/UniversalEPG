@@ -14,6 +14,9 @@ B_RE = re.compile(r"(?:^|[–—\-]\s*)(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap
 C_RE = re.compile(r"(?P<day>\d{1,2})/(?P<mon>\d{1,2})\s+(?P<h>\d{1,2}):(?P<m>\d{2})\s*(?:ET|EST|EDT)", re.I)
 D_RE = re.compile(r"\((?P<y>\d{4})-(?P<mon>\d{2})-(?P<day>\d{2})\s+(?P<h>\d{2}):(?P<m>\d{2})(?::\d{2})?\)")
 LEAD_RE = re.compile(r"^(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm)\b", re.I)   # "1pm Senators @ Predators" (ET assumed)
+A2_RE = re.compile(MON + r"\.?\s+\d{1,2}\s*[–—\-,]?\s*(?P<t1>\d{1,2}(?::\d{2})?\s*(?:AM|PM))\s*/\s*(?P<t2>\d{1,2}(?::\d{2})?\s*(?:AM|PM)\s*(?:ET|EST|EDT))", re.I)
+CET_RE = re.compile(r"(?P<h>\d{1,2}):(?P<m>\d{2})\s*(?:CET|CEST)\b", re.I)
+CE_TZ = ZoneInfo("Europe/Madrid")
 EMPTY_RE = re.compile(r"^(?:no event|no match|no events?|off ?air|nothing|tba|tbd|coming soon|offline)\b", re.I)
 
 
@@ -36,6 +39,16 @@ def parse_event(text: str, now: datetime):
         return "", None
     now_et = now.astimezone(ET_TZ)
     start = None
+    m2 = A2_RE.search(t)        # "DEC 5 - 11:30 AM / 2:00 PM ET": keep the ET-labelled time
+    if m2:
+        t = t[:m2.start("t1")] + t[m2.start("t2"):]
+    m3 = None if (A_RE.search(t) or C_RE.search(t) or D_RE.search(t) or B_RE.search(t)) else CET_RE.search(t)
+    if m3:                      # "GETAFE CF 18:00 CET": Central European time, occurrence nearest to now
+        now_ce = now.astimezone(CE_TZ)
+        st = now_ce.replace(hour=int(m3.group("h")), minute=int(m3.group("m")), second=0, microsecond=0)
+        st = min((st + timedelta(days=d) for d in (-1, 0, 1)), key=lambda x: abs(x - now_ce))   # nearest occurrence
+        title = re.sub(r"\s+", " ", re.sub(r"[\s\-–—:/]+$", "", t[:m3.start()])).strip() or t
+        return title, st.astimezone(timezone.utc)
     m = A_RE.search(t)
     if m:
         mon = MONTHS[m.group("mon")[:3].upper()]
