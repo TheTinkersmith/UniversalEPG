@@ -59,3 +59,424 @@
 "group:vip | christmas:christmas 8": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: The Road Home for Christmas)"}}
 "group:vip | christmas:christmas 9": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: an older black-and-white Christmas Eve movie)"}}
 "group:vip | christmas:christmas 10": {blocks: {title: "Christmas Movies", desc: "Christmas movies, 24/7 (on Dec 5: Christmas in Tune)"}}
+# --- AM | USA | 24/7, Dec 5 2026: same-name channels where one exists, 3-hour blocks titled with the channel for the rest
+'name:13 mussoorie': {blocks: {desc: '13 Mussoorie, 24/7', title: 13 Mussoorie}}
+'name:1883': {blocks: {desc: '1883, 24/7', title: '1883'}}
+'name:19 2': {blocks: {desc: '19-2, 24/7', title: 19-2}}
+'name:1923': {blocks: {desc: '1923, 24/7', title: '1923'}}
+'name:24': {blocks: {desc: '24, 24/7', title: '24'}}
+'name:24 m a s h': {blocks: {desc: 'M*A*S*H, 24/7', title: M*A*S*H}}
+'name:30 coins': {blocks: {desc: '30 Coins, 24/7', title: 30 Coins}}
+'name:30 rock': {blocks: {desc: '30 Rock, 24/7', title: 30 Rock}}
+'name:4 blocks': {blocks: {desc: '4 Blocks, 24/7', title: 4 Blocks}}
+'name:4400': {blocks: {desc: '4400, 24/7', title: '4400'}}
+'name:61st street': {blocks: {desc: '61st Street, 24/7', title: 61st Street}}
+'name:666 park avenue': {blocks: {desc: '666 Park Avenue, 24/7', title: 666 Park Avenue}}
+'name:68 whiskey': {blocks: {desc: '68 Whiskey, 24/7', title: 68 Whiskey}}
+'name:8 simple rules for dating my teenage daughter': {blocks: {desc: '8 Simple Rules for Dating My Teenage Daughter, 24/7', title: 8 Simple Rules for Dating My Teenage Daughter}}
+'name:800 words': {blocks: {desc: '800 Words, 24/7', title: 800 Words}}
+'name:80s movies': {blocks: {desc: '80s Movies, 24/7', title: 80s Movies}}
+'name:a christmas carol': {blocks: {desc: 'A Christmas Carol, 24/7', title: A Christmas Carol}}
+'name:a kind of spark': {blocks: {desc: 'A Kind of Spark, 24/7', title: A Kind of Spark}}
+'name:a model family': {blocks: {desc: 'A Model Family, 24/7', title: A Model Family}}
+'name:a nightmare on elm street': {blocks: {desc: 'A Nightmare on Elm Street, 24/7', title: A Nightmare on Elm Street}}
+'name:a place to call home': {blocks: {desc: 'A Place to Call Home, 24/7', title: A Place to Call Home}}
+'name:a time called you': {blocks: {desc: 'A Time Called You, 24/7', title: A Time Called You}}
+'name:a touch of frost': {blocks: {desc: 'A Touch of Frost, 24/7', title: A Touch of Frost}}
+'name:about a boy': {blocks: {desc: 'About a Boy, 24/7', title: About a Boy}}
+'name:absentia': {blocks: {desc: 'Absentia, 24/7', title: Absentia}}
+'name:absolutely fabulous': {blocks: {desc: 'Absolutely Fabulous, 24/7', title: Absolutely Fabulous}}
+'name:accused': {blocks: {desc: 'Accused, 24/7', title: Accused}}
+'name:ackley bridge': {blocks: {desc: 'Ackley Bridge, 24/7', title: Ackley Bridge}}
+'name:adam sandler': {blocks: {desc: 'Adam Sandler, 24/7', title: Adam Sandler}}
+'name:aew dynamite': {blocks: {desc: 'AEW Dynamite, 24/7', title: AEW Dynamite}}
+'name:after the flood': {blocks: {desc: 'After the Flood, 24/7', title: After the Flood}}
+'name:aftertaste': {blocks: {desc: 'Aftertaste, 24/7', title: Aftertaste}}
+'name:against the ropes': {blocks: {desc: 'Against the Ropes, 24/7', title: Against the Ropes}}
+'name:agatha christie s poirot': {blocks: {desc: 'Agatha Christie''s Poirot, 24/7', title: Agatha Christie's Poirot}}
+'name:agent hamilton': {blocks: {desc: 'Agent Hamilton, 24/7', title: Agent Hamilton}}
+'name:aj and the queen': {blocks: {desc: 'Aj and the Queen, 24/7', title: Aj and the Queen}}
+'name:al pacino': {blocks: {desc: 'Al Pacino, 24/7', title: Al Pacino}}
+'name:alaska daily': {blocks: {desc: 'Alaska Daily, 24/7', title: Alaska Daily}}
+'name:alec baldwin': {blocks: {desc: 'Alec Baldwin, 24/7', title: Alec Baldwin}}
+'name:alert missing persons unit': {blocks: {desc: 'Alert: Missing Persons Unit, 24/7', title: 'Alert: Missing Persons Unit'}}
+'name:alien movies': {blocks: {desc: 'Alien Movies, 24/7', title: Alien Movies}}
+'name:all american': {blocks: {desc: 'All American, 24/7', title: All American}}
+'name:all american homecoming': {blocks: {desc: 'All American: Homecoming, 24/7', title: 'All American: Homecoming'}}
+'name:all rise': {blocks: {desc: 'All Rise, 24/7', title: All Rise}}
+'name:all s fair': {blocks: {desc: 'All''s Fair, 24/7', title: All's Fair}}
+'name:allegiance': {blocks: {desc: 'Allegiance, 24/7', title: Allegiance}}
+'name:almost family': {blocks: {desc: 'Almost Family, 24/7', title: Almost Family}}
+'name:almost human': {blocks: {desc: 'Almost Human, 24/7', title: Almost Human}}
+'name:almost paradise': {blocks: {desc: 'Almost Paradise, 24/7', title: Almost Paradise}}
+'name:alpha house': {blocks: {desc: 'Alpha House, 24/7', title: Alpha House}}
+'name:alvin': {blocks: {desc: 'Alvin, 24/7', title: Alvin}}
+'name:alvin and the chipmunks movies': {blocks: {desc: 'Alvin and the Chipmunks Movies, 24/7', title: Alvin and the Chipmunks Movies}}
+'name:amazing grace': {blocks: {desc: 'Amazing Grace, 24/7', title: Amazing Grace}}
+'name:american dad': {blocks: {desc: 'American Dad, 24/7', title: American Dad}}
+'name:american horror story': {blocks: {desc: 'American Horror Story, 24/7', title: American Horror Story}}
+'name:american pie': {blocks: {desc: 'American Pie, 24/7', title: American Pie}}
+'name:american princess': {blocks: {desc: 'American Princess, 24/7', title: American Princess}}
+'name:american rust': {blocks: {desc: 'American Rust, 24/7', title: American Rust}}
+'name:american sports story': {blocks: {desc: 'American Sports Story, 24/7', title: American Sports Story}}
+'name:and just like that': {blocks: {desc: 'And Just Like That…, 24/7', title: And Just Like That…}}
+'name:andy serkis movies': {blocks: {desc: 'Andy Serkis Movies, 24/7', title: Andy Serkis Movies}}
+'name:angel': {blocks: {desc: 'Angel, 24/7', title: Angel}}
+'name:annabelle': {blocks: {desc: 'Annabelle, 24/7', title: Annabelle}}
+'name:annika': {blocks: {desc: 'Annika, 24/7', title: Annika}}
+'name:ant man': {blocks: {desc: 'Ant-Man, 24/7', title: Ant-Man}}
+'name:anthony hopkins movies': {blocks: {desc: 'Anthony Hopkins Movies, 24/7', title: Anthony Hopkins Movies}}
+'name:anthony markie movies': {blocks: {desc: 'Anthony Markie Movies, 24/7', title: Anthony Markie Movies}}
+'name:archer': {blocks: {desc: 'Archer, 24/7', title: Archer}}
+'name:arnold schwarzenegger movies': {blocks: {desc: 'Arnold Schwarzenegger Movies, 24/7', title: Arnold Schwarzenegger Movies}}
+'name:arnold schwarzenegger movies 2': {blocks: {desc: 'Arnold Schwarzenegger Movies 2, 24/7', title: Arnold Schwarzenegger Movies 2}}
+'name:arrested development': {blocks: {desc: 'Arrested Development, 24/7', title: Arrested Development}}
+'name:arrested developmusat': {blocks: {desc: 'Arrested Developmusat, 24/7', title: Arrested Developmusat}}
+'name:arrow': {blocks: {desc: 'Arrow, 24/7', title: Arrow}}
+'name:babylon berlin': {blocks: {desc: 'Babylon Berlin, 24/7', title: Babylon Berlin}}
+'name:back to life': {blocks: {desc: 'Back to Life, 24/7', title: Back to Life}}
+'name:back to the future': {blocks: {desc: 'Back to the Future, 24/7', title: Back to the Future}}
+'name:batman': {blocks: {desc: 'Batman, 24/7', title: Batman}}
+'name:batman 1966': {blocks: {desc: 'Batman 1966, 24/7', title: Batman 1966}}
+'name:batman movies': {blocks: {desc: 'Batman Movies, 24/7', title: Batman Movies}}
+'name:benedict cumberbatch movies': {blocks: {desc: 'Benedict Cumberbatch Movies, 24/7', title: Benedict Cumberbatch Movies}}
+'name:bet plus': {blocks: {desc: 'Bet+, 24/7', title: Bet+}}
+'name:bewitched': {blocks: {desc: 'Bewitched, 24/7', title: Bewitched}}
+'name:billy the exterminator': {blocks: {desc: 'Billy the Exterminator, 24/7', title: Billy the Exterminator}}
+'name:blade movies': {blocks: {desc: 'Blade Movies, 24/7', title: Blade Movies}}
+'name:boxing': boxingtv.us   # 24/7 same-name channel
+'name:boxing movies': {blocks: {desc: 'Boxing Movies, 24/7', title: Boxing Movies}}
+'name:brad pitt movies': {blocks: {desc: 'Brad Pitt Movies, 24/7', title: Brad Pitt Movies}}
+'name:bradley cooper movies': {blocks: {desc: 'Bradley Cooper Movies, 24/7', title: Bradley Cooper Movies}}
+'name:brady bunch': {backups: [US3900008GK], id: TheBradyBunch.us}   # 24/7 same-name channel
+'name:brendan fraser movies': {blocks: {desc: 'Brendan Fraser Movies, 24/7', title: Brendan Fraser Movies}}
+'name:bridget jones diary': {blocks: {desc: 'Bridget Jones Diary, 24/7', title: Bridget Jones Diary}}
+'name:bruce lee movies': {blocks: {desc: 'Bruce Lee Movies, 24/7', title: Bruce Lee Movies}}
+'name:bruce lee movies 2': {blocks: {desc: 'Bruce Lee Movies 2, 24/7', title: Bruce Lee Movies 2}}
+'name:bruce willis movies': {blocks: {desc: 'Bruce Willis Movies, 24/7', title: Bruce Willis Movies}}
+'name:buffy': {blocks: {desc: 'Buffy, 24/7', title: Buffy}}
+'name:californication': {blocks: {desc: 'Californication, 24/7', title: Californication}}
+'name:captain america': {blocks: {desc: 'Captain America, 24/7', title: Captain America}}
+'name:charlie chaplin': {blocks: {desc: 'Charlie Chaplin, 24/7', title: Charlie Chaplin}}
+'name:charlies angels': {blocks: {desc: 'Charlies Angels, 24/7', title: Charlies Angels}}
+'name:chicago pb': {blocks: {desc: 'Chicago Pb, 24/7', title: Chicago Pb}}
+'name:chuck': {blocks: {desc: 'Chuck, 24/7', title: Chuck}}
+'name:chucky': {blocks: {desc: 'Chucky, 24/7', title: Chucky}}
+'name:classic war movies 1': {blocks: {desc: 'Classic War Movies 1, 24/7', title: Classic War Movies 1}}
+'name:classic war movies 2': {blocks: {desc: 'Classic War Movies 2, 24/7', title: Classic War Movies 2}}
+'name:clint eastwood': {blocks: {desc: 'Clint Eastwood, 24/7', title: Clint Eastwood}}
+'name:cobra kai': {blocks: {desc: 'Cobra Kai, 24/7', title: Cobra Kai}}
+'name:colin firth movies': {blocks: {desc: 'Colin Firth Movies, 24/7', title: Colin Firth Movies}}
+'name:columbo mr peter falk': {blocks: {desc: 'Columbo Mr Peter Falk, 24/7', title: Columbo Mr Peter Falk}}
+'name:comedy movies': PlutoTVComedyMovies.us   # 24/7 same-name channel
+'name:cosby show': {blocks: {desc: 'Cosby Show, 24/7', title: Cosby Show}}
+'name:crime movies': {backups: [PlutoTVCrimeMovies.pluto, PlutoTVCrimeMovies.us], id: 5f4d8594eb979c0007706de7}   # 24/7 same-name channel
+'name:daniel day lewis movies': {blocks: {desc: 'Daniel Day Lewis Movies, 24/7', title: Daniel Day Lewis Movies}}
+'name:daniel radcliffe movies': {blocks: {desc: 'Daniel Radcliffe Movies, 24/7', title: Daniel Radcliffe Movies}}
+'name:deadliest catch': {blocks: {desc: 'Deadliest Catch, 24/7', title: Deadliest Catch}}
+'name:degrassi junior high': {blocks: {desc: 'Degrassi Junior High, 24/7', title: Degrassi Junior High}}
+'name:dekkoo': {blocks: {desc: 'Dekkoo, 24/7', title: Dekkoo}}
+'name:denzel washington movies': {blocks: {desc: 'Denzel Washington Movies, 24/7', title: Denzel Washington Movies}}
+'name:despicable me movies': {blocks: {desc: 'Despicable Me Movies, 24/7', title: Despicable Me Movies}}
+'name:die hard': {blocks: {desc: 'Die Hard, 24/7', title: Die Hard}}
+'name:die hard movies': {blocks: {desc: 'Die Hard Movies, 24/7', title: Die Hard Movies}}
+'name:diners drive ins and dives': {blocks: {desc: 'Diners, Drive-Ins and Dives, 24/7', title: 'Diners, Drive-Ins and Dives'}}
+'name:discovery plus doc 1': {blocks: {desc: 'Discovery+ Doc 1, 24/7', title: Discovery+ Doc 1}}
+'name:discovery plus doc 2': {blocks: {desc: 'Discovery+ Doc 2, 24/7', title: Discovery+ Doc 2}}
+'name:discovery plus documusatary': {blocks: {desc: 'Discovery+ Documusatary, 24/7', title: Discovery+ Documusatary}}
+'name:discovery plus imax': {blocks: {desc: 'Discovery+ Imax, 24/7', title: Discovery+ Imax}}
+'name:disney movies': {blocks: {desc: 'Disney Movies, 24/7', title: Disney Movies}}
+'name:dr strange': {blocks: {desc: 'Dr Strange, 24/7', title: Dr Strange}}
+'name:dream of jeannie': {blocks: {desc: 'Dream of Jeannie, 24/7', title: Dream of Jeannie}}
+'name:dwayne johnson movies': {blocks: {desc: 'Dwayne Johnson Movies, 24/7', title: Dwayne Johnson Movies}}
+'name:eastwood movies': {blocks: {desc: 'Eastwood Movies, 24/7', title: Eastwood Movies}}
+'name:eddy murphy': {blocks: {desc: 'Eddy Murphy, 24/7', title: Eddy Murphy}}
+'name:epix': {blocks: {desc: 'Epix, 24/7', title: Epix}}
+'name:eros': {blocks: {desc: 'Eros, 24/7', title: Eros}}
+'name:ethan hawke': {blocks: {desc: 'Ethan Hawke, 24/7', title: Ethan Hawke}}
+'name:evans movies': {blocks: {desc: 'Evans Movies, 24/7', title: Evans Movies}}
+'name:everybody loves raymond': {blocks: {desc: 'Everybody Loves Raymond (1996), 24/7', title: Everybody Loves Raymond (1996)}}
+'name:family guy': {blocks: {desc: 'Family Guy, 24/7', title: Family Guy}}
+'name:family movies': {blocks: {desc: 'Family Movies, 24/7', title: Family Movies}}
+'name:fast and furious': {blocks: {desc: 'Fast and Furious, 24/7', title: Fast and Furious}}
+'name:fifty shades': {blocks: {desc: 'Fifty Shades, 24/7', title: Fifty Shades}}
+'name:final destination movies': {blocks: {desc: 'Final Destination Movies, 24/7', title: Final Destination Movies}}
+'name:finding nemo movies': {blocks: {desc: 'Finding Nemo Movies, 24/7', title: Finding Nemo Movies}}
+'name:fling': {blocks: {desc: 'Fling, 24/7', title: Fling}}
+'name:friday the 13th': {blocks: {desc: 'Friday the 13th, 24/7', title: Friday the 13th}}
+'name:friday the 13th movies': {blocks: {desc: 'Friday the 13th Movies, 24/7', title: Friday the 13th Movies}}
+'name:friends': {blocks: {desc: 'Friends, 24/7', title: Friends}}
+'name:frozen movies': {blocks: {desc: 'Frozen Movies, 24/7', title: Frozen Movies}}
+'name:game of thrones': {blocks: {desc: 'Game of Thrones, 24/7', title: Game of Thrones}}
+'name:gary oldman movies': {blocks: {desc: 'Gary Oldman Movies, 24/7', title: Gary Oldman Movies}}
+'name:get smart': {blocks: {desc: 'Get Smart, 24/7', title: Get Smart}}
+'name:godfather': {blocks: {desc: 'Godfather, 24/7', title: Godfather}}
+'name:good times': {blocks: {desc: 'Good Times, 24/7', title: Good Times}}
+'name:grease': {blocks: {desc: 'Grease, 24/7', title: Grease}}
+'name:harrison ford movies': {blocks: {desc: 'Harrison Ford Movies, 24/7', title: Harrison Ford Movies}}
+'name:harry potter': {blocks: {desc: 'Harry Potter, 24/7', title: Harry Potter}}
+'name:harry potter movies': {blocks: {desc: 'Harry Potter Movies, 24/7', title: Harry Potter Movies}}
+'name:hemsworth movies': {blocks: {desc: 'Hemsworth Movies, 24/7', title: Hemsworth Movies}}
+'name:home alone movies': {blocks: {desc: 'Home Alone Movies, 24/7', title: Home Alone Movies}}
+'name:horror movies': {blocks: {desc: 'Horror Movies, 24/7', title: Horror Movies}}
+'name:how i met your mother': {blocks: {desc: 'How I Met Your Mother, 24/7', title: How I Met Your Mother}}
+'name:hugh jackman movies': {blocks: {desc: 'Hugh Jackman Movies, 24/7', title: Hugh Jackman Movies}}
+'name:hugo weaving movies': {blocks: {desc: 'Hugo Weaving Movies, 24/7', title: Hugo Weaving Movies}}
+'name:i dream of jeannie': {blocks: {desc: 'I Dream of Jeannie, 24/7', title: I Dream of Jeannie}}
+'name:ice age movies': {blocks: {desc: 'Ice Age Movies, 24/7', title: Ice Age Movies}}
+'name:indiana jones': {blocks: {desc: 'Indiana Jones, 24/7', title: Indiana Jones}}
+'name:indiana jones movies': {blocks: {desc: 'Indiana Jones Movies, 24/7', title: Indiana Jones Movies}}
+'name:jackie channel movies': {blocks: {desc: 'Jackie Chan Movies, 24/7', title: Jackie Chan Movies}}
+'name:jackie channel movies 2': {blocks: {desc: 'Jackie Chan Movies 2, 24/7', title: Jackie Chan Movies 2}}
+'name:jake gyllenhaal movies': {blocks: {desc: 'Jake Gyllenhaal Movies, 24/7', title: Jake Gyllenhaal Movies}}
+'name:james bond': {blocks: {desc: 'James Bond, 24/7', title: James Bond}}
+'name:james bond movies': {blocks: {desc: 'James Bond Movies, 24/7', title: James Bond Movies}}
+'name:james franco movies': {blocks: {desc: 'James Franco Movies, 24/7', title: James Franco Movies}}
+'name:jamie foxx movies': {blocks: {desc: 'Jamie Foxx Movies, 24/7', title: Jamie Foxx Movies}}
+'name:jason bateman movies': {blocks: {desc: 'Jason Bateman Movies, 24/7', title: Jason Bateman Movies}}
+'name:jason bourne': {blocks: {desc: 'Jason Bourne, 24/7', title: Jason Bourne}}
+'name:jason bourne movies': {blocks: {desc: 'Jason Bourne Movies, 24/7', title: Jason Bourne Movies}}
+'name:jason statham movies': {blocks: {desc: 'Jason Statham Movies, 24/7', title: Jason Statham Movies}}
+'name:jcvd movies': {blocks: {desc: 'Jcvd Movies, 24/7', title: Jcvd Movies}}
+'name:jet li movies': {blocks: {desc: 'Jet Li Movies, 24/7', title: Jet Li Movies}}
+'name:jim carrey': {blocks: {desc: 'Jim Carrey, 24/7', title: Jim Carrey}}
+'name:joaquin phoenix movies': {blocks: {desc: 'Joaquin Phoenix Movies, 24/7', title: Joaquin Phoenix Movies}}
+'name:john cena movies': {blocks: {desc: 'John Cena Movies, 24/7', title: John Cena Movies}}
+'name:john travolta': {blocks: {desc: 'John Travolta, 24/7', title: John Travolta}}
+'name:john wick': {blocks: {desc: 'John Wick, 24/7', title: John Wick}}
+'name:johnny deep movies': {blocks: {desc: 'Johnny Deep Movies, 24/7', title: Johnny Deep Movies}}
+'name:jumanji movies': {blocks: {desc: 'Jumanji Movies, 24/7', title: Jumanji Movies}}
+'name:jurassic park': {blocks: {desc: 'Jurassic Park, 24/7', title: Jurassic Park}}
+'name:jurassic park movies': {blocks: {desc: 'Jurassic Park Movies, 24/7', title: Jurassic Park Movies}}
+'name:jurassic world park': {blocks: {desc: 'Jurassic World/Park, 24/7', title: Jurassic World/Park}}
+'name:keanu reeves movies': {blocks: {desc: 'Keanu Reeves Movies, 24/7', title: Keanu Reeves Movies}}
+'name:kevin can wait': {blocks: {desc: 'Kevin Can Wait, 24/7', title: Kevin Can Wait}}
+'name:kids 1': {blocks: {desc: 'Kids 1, 24/7', title: Kids 1}}
+'name:kids 10': {blocks: {desc: 'Kids 10, 24/7', title: Kids 10}}
+'name:kids 11': {blocks: {desc: 'Kids 11, 24/7', title: Kids 11}}
+'name:kids 12': {blocks: {desc: 'Kids 12, 24/7', title: Kids 12}}
+'name:kids 2': {blocks: {desc: 'Kids 2, 24/7', title: Kids 2}}
+'name:kids 3': {blocks: {desc: 'Kids 3, 24/7', title: Kids 3}}
+'name:kids 4': {blocks: {desc: 'Kids 4, 24/7', title: Kids 4}}
+'name:kids 5': {blocks: {desc: 'Kids 5, 24/7', title: Kids 5}}
+'name:kids 6': {blocks: {desc: 'Kids 6, 24/7', title: Kids 6}}
+'name:kids 7': {blocks: {desc: 'Kids 7, 24/7', title: Kids 7}}
+'name:kids 8': {blocks: {desc: 'Kids 8, 24/7', title: Kids 8}}
+'name:kids 9': {blocks: {desc: 'Kids 9, 24/7', title: Kids 9}}
+'name:king of the hill': {blocks: {desc: 'King of the Hill, 24/7', title: King of the Hill}}
+'name:last man standing': {blocks: {desc: 'Last Man Standing, 24/7', title: Last Man Standing}}
+'name:leonardo dicaprio movies': {blocks: {desc: 'Leonardo Dicaprio Movies, 24/7', title: Leonardo Dicaprio Movies}}
+'name:lethal weapon': {blocks: {desc: 'Lethal Weapon, 24/7', title: Lethal Weapon}}
+'name:liam neeson movies': {blocks: {desc: 'Liam Neeson Movies, 24/7', title: Liam Neeson Movies}}
+'name:lie to me': {blocks: {desc: 'Lie to Me, 24/7', title: Lie to Me}}
+'name:limitless': {blocks: {desc: 'Limitless, 24/7', title: Limitless}}
+'name:lord of the rings': {blocks: {desc: 'Lord of the Rings, 24/7', title: Lord of the Rings}}
+'name:lost': {blocks: {desc: 'Lost, 24/7', title: Lost}}
+'name:malcolm in the middle': {blocks: {desc: 'Malcolm in the Middle, 24/7', title: Malcolm in the Middle}}
+'name:manifest': {blocks: {desc: 'Manifest, 24/7', title: Manifest}}
+'name:martin': {blocks: {desc: 'Martin, 24/7', title: Martin}}
+'name:martin 1992 1997': {blocks: {desc: 'Martin 1992-1997, 24/7', title: Martin 1992-1997}}
+'name:marvel channel': {blocks: {desc: 'Marvel Channel, 24/7', title: Marvel Channel}}
+'name:marvel channel 2': {blocks: {desc: 'Marvel Channel 2, 24/7', title: Marvel Channel 2}}
+'name:marvel channel 3': {blocks: {desc: 'Marvel Channel 3, 24/7', title: Marvel Channel 3}}
+'name:marvel cinemaatic universe movies': {blocks: {desc: 'Marvel Cinemaatic Universe Movies, 24/7', title: Marvel Cinemaatic Universe Movies}}
+'name:masterchef us': {blocks: {desc: 'Masterchef US, 24/7', title: Masterchef US}}
+'name:masterchef usa': {blocks: {desc: 'Masterchef Usa, 24/7', title: Masterchef Usa}}
+'name:matrix': {blocks: {desc: 'Matrix, 24/7', title: Matrix}}
+'name:matt damon movies': {blocks: {desc: 'Matt Damon Movies, 24/7', title: Matt Damon Movies}}
+'name:matthew mcconaughey movies': {blocks: {desc: 'Matthew Mcconaughey Movies, 24/7', title: Matthew Mcconaughey Movies}}
+'name:men in black movies': {blocks: {desc: 'Men in Black Movies, 24/7', title: Men in Black Movies}}
+'name:met gala 2023': {blocks: {desc: 'Met Gala 2023, 24/7', title: Met Gala 2023}}
+'name:michael caine movies': {blocks: {desc: 'Michael Caine Movies, 24/7', title: Michael Caine Movies}}
+'name:michael madsen': {blocks: {desc: 'Michael Madsen, 24/7', title: Michael Madsen}}
+'name:mike and molly': {blocks: {desc: 'Mike and Molly, 24/7', title: Mike and Molly}}
+'name:mister ed': {blocks: {desc: 'Mister Ed, 24/7', title: Mister Ed}}
+'name:modern family': {blocks: {desc: 'Modern Family, 24/7', title: Modern Family}}
+'name:money heist': {blocks: {desc: 'Money Heist, 24/7', title: Money Heist}}
+'name:monsterverse movies': {blocks: {desc: 'Monsterverse Movies, 24/7', title: Monsterverse Movies}}
+'name:morgan freeman movies': {blocks: {desc: 'Morgan Freeman Movies, 24/7', title: Morgan Freeman Movies}}
+'name:mount pleasant': {blocks: {desc: 'Mount Pleasant, 24/7', title: Mount Pleasant}}
+'name:mubi': {blocks: {desc: 'Mubi, 24/7', title: Mubi}}
+'name:musa in black': {blocks: {desc: 'Musa in Black, 24/7', title: Musa in Black}}
+'name:narcos mexico': {blocks: {desc: 'Narcos Mexico, 24/7', title: Narcos Mexico}}
+'name:netflix 1': {blocks: {desc: 'Netflix 1, 24/7', title: Netflix 1}}
+'name:netflix 2': {blocks: {desc: 'Netflix 2, 24/7', title: Netflix 2}}
+'name:netflix 3': {blocks: {desc: 'Netflix 3, 24/7', title: Netflix 3}}
+'name:netflix 4': {blocks: {desc: 'Netflix 4, 24/7', title: Netflix 4}}
+'name:netflix 5': {blocks: {desc: 'Netflix 5, 24/7', title: Netflix 5}}
+'name:netflix action': {blocks: {desc: 'Netflix Action, 24/7', title: Netflix Action}}
+'name:netflix advusature': {blocks: {desc: 'Netflix Advusature, 24/7', title: Netflix Advusature}}
+'name:netflix asian': {blocks: {desc: 'Netflix Asian, 24/7', title: Netflix Asian}}
+'name:netflix channel': {blocks: {desc: 'Netflix Channel, 24/7', title: Netflix Channel}}
+'name:netflix crime': {blocks: {desc: 'Netflix Crime, 24/7', title: Netflix Crime}}
+'name:netflix drama': {blocks: {desc: 'Netflix Drama, 24/7', title: Netflix Drama}}
+'name:netflix dubbed': {blocks: {desc: 'Netflix Dubbed, 24/7', title: Netflix Dubbed}}
+'name:netflix family': {blocks: {desc: 'Netflix Family, 24/7', title: Netflix Family}}
+'name:netflix history': {blocks: {desc: 'Netflix History, 24/7', title: Netflix History}}
+'name:netflix horror': {blocks: {desc: 'Netflix Horror, 24/7', title: Netflix Horror}}
+'name:netflix kids': {blocks: {desc: 'Netflix Kids, 24/7', title: Netflix Kids}}
+'name:netflix mystery': {blocks: {desc: 'Netflix Mystery, 24/7', title: Netflix Mystery}}
+'name:netflix romance': {blocks: {desc: 'Netflix Romance, 24/7', title: Netflix Romance}}
+'name:netflix sci fi': {blocks: {desc: 'Netflix Sci-Fi, 24/7', title: Netflix Sci-Fi}}
+'name:netflix stand up': {blocks: {desc: 'Netflix Stand-Up, 24/7', title: Netflix Stand-Up}}
+'name:netflix thriller': {blocks: {desc: 'Netflix Thriller, 24/7', title: Netflix Thriller}}
+'name:netflix top tusa': {blocks: {desc: 'Netflix Top Tusa, 24/7', title: Netflix Top Tusa}}
+'name:netflix war': {blocks: {desc: 'Netflix War, 24/7', title: Netflix War}}
+'name:netflix wwe': {blocks: {desc: 'Netflix WWE, 24/7', title: Netflix WWE}}
+'name:never mind the buzzcocks': {blocks: {desc: 'Never Mind the Buzzcocks, 24/7', title: Never Mind the Buzzcocks}}
+'name:new tricks': {blocks: {desc: 'New Tricks, 24/7', title: New Tricks}}
+'name:night at museum movies': {blocks: {desc: 'Night at Museum Movies, 24/7', title: Night at Museum Movies}}
+'name:night at the museum': {blocks: {desc: 'Night at the Museum, 24/7', title: Night at the Museum}}
+'name:night court': {blocks: {desc: 'Night Court, 24/7', title: Night Court}}
+'name:nxt': {blocks: {desc: 'Nxt, 24/7', title: Nxt}}
+'name:oz': {blocks: {desc: 'Oz, 24/7', title: Oz}}
+'name:paranormal activity movies': {blocks: {desc: 'Paranormal Activity Movies, 24/7', title: Paranormal Activity Movies}}
+'name:paul walker movies': {blocks: {desc: 'Paul Walker Movies, 24/7', title: Paul Walker Movies}}
+'name:pegga pig': {blocks: {desc: 'Pegga Pig, 24/7', title: Pegga Pig}}
+'name:pine movies': {blocks: {desc: 'Pine Movies, 24/7', title: Pine Movies}}
+'name:pirates of the caribbean': {blocks: {desc: 'Pirates of the Caribbean, 24/7', title: Pirates of the Caribbean}}
+'name:pitch perfect': {blocks: {desc: 'Pitch Perfect, 24/7', title: Pitch Perfect}}
+'name:pixar channel': {blocks: {desc: 'Pixar Channel, 24/7', title: Pixar Channel}}
+'name:pixar movies': {blocks: {desc: 'Pixar Movies, 24/7', title: Pixar Movies}}
+'name:planet of the apes': {blocks: {desc: 'Planet of the Apes, 24/7', title: Planet of the Apes}}
+'name:planet of the apes movies': {blocks: {desc: 'Planet of the Apes Movies, 24/7', title: Planet of the Apes Movies}}
+'name:police academy': {blocks: {desc: 'Police Academy, 24/7', title: Police Academy}}
+'name:power': {blocks: {desc: 'Power, 24/7', title: Power}}
+'name:predator alien movies': {blocks: {desc: 'Predator/Alien Movies, 24/7', title: Predator/Alien Movies}}
+'name:predator aliusa movies': {blocks: {desc: 'Predator/Aliusa Movies, 24/7', title: Predator/Aliusa Movies}}
+'name:quentin tarantino movies': {blocks: {desc: 'Quentin Tarantino Movies, 24/7', title: Quentin Tarantino Movies}}
+'name:quusatin tarantino movies': {blocks: {desc: 'Quusatin Tarantino Movies, 24/7', title: Quusatin Tarantino Movies}}
+'name:rambo movies': {blocks: {desc: 'Rambo Movies, 24/7', title: Rambo Movies}}
+'name:reality': {backups: [PlutoTVReality.us], id: 5d8bf0b06d2d855ee15115e3}   # 24/7 same-name channel
+'name:reba': {blocks: {desc: 'Reba, 24/7', title: Reba}}
+'name:resident evil movies': {blocks: {desc: 'Resident Evil Movies, 24/7', title: Resident Evil Movies}}
+'name:residusat evil': {blocks: {desc: 'Residusat Evil, 24/7', title: Residusat Evil}}
+'name:revolution': {blocks: {desc: 'Revolution, 24/7', title: Revolution}}
+'name:rick and morty': {blocks: {desc: 'Rick and Morty, 24/7', title: Rick and Morty}}
+'name:rizzoli and isles': {blocks: {desc: 'Rizzoli & Isles, 24/7', title: Rizzoli & Isles}}
+'name:robert de niro movies': {blocks: {desc: 'Robert De Niro Movies, 24/7', title: Robert De Niro Movies}}
+'name:robert downey jr movies': {blocks: {desc: 'Robert Downey Jr Movies, 24/7', title: Robert Downey Jr Movies}}
+'name:robert pattinson movies': {blocks: {desc: 'Robert Pattinson Movies, 24/7', title: Robert Pattinson Movies}}
+'name:roc': {blocks: {desc: 'Roc, 24/7', title: Roc}}
+'name:rockey movies': {blocks: {desc: 'Rockey Movies, 24/7', title: Rockey Movies}}
+'name:rocky': {blocks: {desc: 'Rocky, 24/7', title: Rocky}}
+'name:romance movies': {blocks: {desc: 'Romance Movies, 24/7', title: Romance Movies}}
+'name:roseanne': {blocks: {desc: 'Roseanne, 24/7', title: Roseanne}}
+'name:rosehaven': {blocks: {desc: 'Rosehaven, 24/7', title: Rosehaven}}
+'name:rush hour': {blocks: {desc: 'Rush Hour, 24/7', title: Rush Hour}}
+'name:ryan reynolds movies': {blocks: {desc: 'Ryan Reynolds Movies, 24/7', title: Ryan Reynolds Movies}}
+'name:samuel l jackson movies': {blocks: {desc: 'Samuel L Jackson Movies, 24/7', title: Samuel L Jackson Movies}}
+'name:sanford and son': {blocks: {desc: 'Sanford and Son, 24/7', title: Sanford and Son}}
+'name:santa claus': {blocks: {desc: 'Santa Claus, 24/7', title: Santa Claus}}
+'name:saw': {blocks: {desc: 'Saw, 24/7', title: Saw}}
+'name:saw movies': {blocks: {desc: 'Saw Movies, 24/7', title: Saw Movies}}
+'name:scary movie': {blocks: {desc: 'Scary Movie, 24/7', title: Scary Movie}}
+'name:scary movies': {blocks: {desc: 'Scary Movies, 24/7', title: Scary Movies}}
+'name:scifi movies': {blocks: {desc: 'Scifi Movies, 24/7', title: Scifi Movies}}
+'name:scream': {blocks: {desc: 'Scream, 24/7', title: Scream}}
+'name:seinfeld': {blocks: {desc: 'Seinfeld, 24/7', title: Seinfeld}}
+'name:sex and the city': {blocks: {desc: 'Sex and the City, 24/7', title: Sex and the City}}
+'name:shameless': {blocks: {desc: 'Shameless, 24/7', title: Shameless}}
+'name:she ra princess of power': {blocks: {desc: 'She-Ra: Princess of Power, 24/7', title: 'She-Ra: Princess of Power'}}
+'name:shrek movies': {blocks: {desc: 'Shrek Movies, 24/7', title: Shrek Movies}}
+'name:silicon valley': {blocks: {desc: 'Silicon Valley, 24/7', title: Silicon Valley}}
+'name:simpsons': {blocks: {desc: 'Simpsons, 24/7', title: Simpsons}}
+'name:spider man': {blocks: {desc: 'Spider Man, 24/7', title: Spider Man}}
+'name:spider man movies': {blocks: {desc: 'Spider Man Movies, 24/7', title: Spider Man Movies}}
+'name:sports movies': {blocks: {desc: 'Sports Movies, 24/7', title: Sports Movies}}
+'name:spy kids': {blocks: {desc: 'Spy Kids, 24/7', title: Spy Kids}}
+'name:star war movies': {blocks: {desc: 'Star War Movies, 24/7', title: Star War Movies}}
+'name:star wars': {blocks: {desc: 'Star Wars, 24/7', title: Star Wars}}
+'name:step up': {blocks: {desc: 'Step Up, 24/7', title: Step Up}}
+'name:steven seagal': {blocks: {desc: 'Steven Seagal, 24/7', title: Steven Seagal}}
+'name:stevusa segal': {blocks: {desc: 'Stevusa Segal, 24/7', title: Stevusa Segal}}
+'name:suits': {blocks: {desc: 'Suits, 24/7', title: Suits}}
+'name:superhero movies': {blocks: {desc: 'Superhero Movies, 24/7', title: Superhero Movies}}
+'name:superman movies': {blocks: {desc: 'Superman Movies, 24/7', title: Superman Movies}}
+'name:supernatural': {blocks: {desc: 'Supernatural, 24/7', title: Supernatural}}
+'name:sylvester stallon': {blocks: {desc: 'Sylvester Stallon, 24/7', title: Sylvester Stallon}}
+'name:sylvester stallone movies': {blocks: {desc: 'Sylvester Stallone Movies, 24/7', title: Sylvester Stallone Movies}}
+'name:terminator': {blocks: {desc: 'Terminator, 24/7', title: Terminator}}
+'name:texas chainsaw movies': {blocks: {desc: 'Texas Chainsaw Movies, 24/7', title: Texas Chainsaw Movies}}
+'name:the avusagers': {blocks: {desc: 'The Avusagers, 24/7', title: The Avusagers}}
+'name:the big bang theory': {blocks: {desc: 'The Big Bang Theory, 24/7', title: The Big Bang Theory}}
+'name:the blacklist': {blocks: {desc: 'The Blacklist, 24/7', title: The Blacklist}}
+'name:the bob newhart show': {blocks: {desc: 'The Bob Newhart Show, 24/7', title: The Bob Newhart Show}}
+'name:the catholic tv network': {blocks: {desc: 'The Catholic TV Network, 24/7', title: The Catholic TV Network}}
+'name:the conjuring movies': {blocks: {desc: 'The Conjuring Movies, 24/7', title: The Conjuring Movies}}
+'name:the crocodile dundee': {blocks: {desc: 'The Crocodile Dundee, 24/7', title: The Crocodile Dundee}}
+'name:the dukes of hazzard': {blocks: {desc: 'The Dukes of Hazzard, 24/7', title: The Dukes of Hazzard}}
+'name:the dusaes of hazzard': {blocks: {desc: 'The Dusaes of Hazzard, 24/7', title: The Dusaes of Hazzard}}
+'name:the expusadables': {blocks: {desc: 'The Expusadables, 24/7', title: The Expusadables}}
+'name:the facts of life': {blocks: {desc: 'The Facts of Life, 24/7', title: The Facts of Life}}
+'name:the flintstones': {blocks: {desc: 'The Flintstones, 24/7', title: The Flintstones}}
+'name:the fresh prince of bel air': {blocks: {desc: 'The Fresh Prince of Bel Air, 24/7', title: The Fresh Prince of Bel Air}}
+'name:the golden girls': {blocks: {desc: 'The Golden Girls, 24/7', title: The Golden Girls}}
+'name:the hangover': {blocks: {desc: 'The Hangover, 24/7', title: The Hangover}}
+'name:the hobbit': {blocks: {desc: 'The Hobbit, 24/7', title: The Hobbit}}
+'name:the honeymooners': {blocks: {desc: 'The Honeymooners, 24/7', title: The Honeymooners}}
+'name:the horror channel': 569546031a619b8f07ce6e25   # 24/7 same-name channel
+'name:the hunger game movies': {blocks: {desc: 'The Hunger Game Movies, 24/7', title: The Hunger Game Movies}}
+'name:the hunger games': {blocks: {desc: 'The Hunger Games, 24/7', title: The Hunger Games}}
+'name:the incredibles movies': {blocks: {desc: 'The Incredibles Movies, 24/7', title: The Incredibles Movies}}
+'name:the jeffersons': {blocks: {desc: 'The Jeffersons, 24/7', title: The Jeffersons}}
+'name:the kids in the hall': KidsInTheHall.us   # 24/7 same-name channel
+'name:the land before time movies': {blocks: {desc: 'The Land Before Time Movies, 24/7', title: The Land Before Time Movies}}
+'name:the last drive in with joe bob briggs': {blocks: {desc: 'The Last Drive-In with Joe Bob Briggs, 24/7', title: The Last Drive-In with Joe Bob Briggs}}
+'name:the lego movies': {blocks: {desc: 'The Lego Movies, 24/7', title: The Lego Movies}}
+'name:the marine movies': {blocks: {desc: 'The Marine Movies, 24/7', title: The Marine Movies}}
+'name:the matrix': {blocks: {desc: 'The Matrix, 24/7', title: The Matrix}}
+'name:the maze runner': {blocks: {desc: 'The Maze Runner, 24/7', title: The Maze Runner}}
+'name:the mummy movies': {blocks: {desc: 'The Mummy Movies, 24/7', title: The Mummy Movies}}
+'name:the muppet movies': {blocks: {desc: 'The Muppet Movies, 24/7', title: The Muppet Movies}}
+'name:the muppet show': {blocks: {desc: 'The Muppet Show, 24/7', title: The Muppet Show}}
+'name:the musatalist': {blocks: {desc: 'The Musatalist, 24/7', title: The Musatalist}}
+'name:the odd couple': {blocks: {desc: 'The Odd Couple, 24/7', title: The Odd Couple}}
+'name:the office': {blocks: {desc: 'The Office, 24/7', title: The Office}}
+'name:the office 2': {blocks: {desc: 'The Office, 24/7', title: The Office}}
+'name:the purge': {blocks: {desc: 'The Purge, 24/7', title: The Purge}}
+'name:the simpsons': {blocks: {desc: 'The Simpsons, 24/7', title: The Simpsons}}
+'name:the sopranos': {blocks: {desc: 'The Sopranos, 24/7', title: The Sopranos}}
+'name:the state': {blocks: {desc: 'The State, 24/7', title: The State}}
+'name:the streets of san francisco': {blocks: {desc: 'The Streets of San Francisco, 24/7', title: The Streets of San Francisco}}
+'name:the transporter': {blocks: {desc: 'The Transporter, 24/7', title: The Transporter}}
+'name:the transporter movies': {blocks: {desc: 'The Transporter Movies, 24/7', title: The Transporter Movies}}
+'name:the twilight saga': {blocks: {desc: 'The Twilight Saga, 24/7', title: The Twilight Saga}}
+'name:the walking dead': {backups: [TheWalkingDeadUniverse.us, '99991623'], id: 62fa8176b9884200074ef5ae}   # 24/7 same-name channel
+'name:thor': {blocks: {desc: 'Thor, 24/7', title: Thor}}
+'name:thriller movies': {blocks: {desc: 'Thriller Movies, 24/7', title: Thriller Movies}}
+'name:tian bale movies': {blocks: {desc: 'Tian Bale Movies, 24/7', title: Tian Bale Movies}}
+'name:tom cruise movies': {blocks: {desc: 'Tom Cruise Movies, 24/7', title: Tom Cruise Movies}}
+'name:tom hardy collection': {blocks: {desc: 'Tom Hardy Collection, 24/7', title: Tom Hardy Collection}}
+'name:tomb raider': {blocks: {desc: 'Tomb Raider, 24/7', title: Tomb Raider}}
+'name:tommy lee jones': {blocks: {desc: 'Tommy Lee Jones, 24/7', title: Tommy Lee Jones}}
+'name:top movies': {blocks: {desc: 'Top Movies, 24/7', title: Top Movies}}
+'name:topher movies': {blocks: {desc: 'Topher Movies, 24/7', title: Topher Movies}}
+'name:toy story movies': {blocks: {desc: 'Toy Story Movies, 24/7', title: Toy Story Movies}}
+'name:transformers movies': {blocks: {desc: 'Transformers Movies, 24/7', title: Transformers Movies}}
+'name:trying': {blocks: {desc: 'Trying, 24/7', title: Trying}}
+'name:twilight': {blocks: {desc: 'Twilight, 24/7', title: Twilight}}
+'name:two and a half men': {blocks: {desc: 'Two and a Half Men, 24/7', title: Two and a Half Men}}
+'name:underworld': {blocks: {desc: 'Underworld, 24/7', title: Underworld}}
+'name:universal soldier movies': {blocks: {desc: 'Universal Soldier Movies, 24/7', title: Universal Soldier Movies}}
+'name:van damme': {blocks: {desc: 'Van Damme, 24/7', title: Van Damme}}
+'name:vin diesel movies': {blocks: {desc: 'Vin Diesel Movies, 24/7', title: Vin Diesel Movies}}
+'name:war movies 1': {blocks: {desc: 'War Movies 1, 24/7', title: War Movies 1}}
+'name:war movies 2': {blocks: {desc: 'War Movies 2, 24/7', title: War Movies 2}}
+'name:war movies 3': {blocks: {desc: 'War Movies 3, 24/7', title: War Movies 3}}
+'name:war movies 4': {blocks: {desc: 'War Movies 4, 24/7', title: War Movies 4}}
+'name:war movies 5': {blocks: {desc: 'War Movies 5, 24/7', title: War Movies 5}}
+'name:white collar': {blocks: {desc: 'White Collar, 24/7', title: White Collar}}
+'name:will ferrell': {blocks: {desc: 'Will Ferrell, 24/7', title: Will Ferrell}}
+'name:will ferrell movies': {blocks: {desc: 'Will Ferrell Movies, 24/7', title: Will Ferrell Movies}}
+'name:will smith movies': {blocks: {desc: 'Will Smith Movies, 24/7', title: Will Smith Movies}}
+'name:willem dafoe movies': {blocks: {desc: 'Willem Dafoe Movies, 24/7', title: Willem Dafoe Movies}}
+'name:wizarding world movies': {blocks: {desc: 'Wizarding World Movies, 24/7', title: Wizarding World Movies}}
+'name:wkrp': {blocks: {desc: 'Wkrp, 24/7', title: Wkrp}}
+'name:wolfoo': {blocks: {desc: 'Wolfoo, 24/7', title: Wolfoo}}
+'name:would i lie to you': {blocks: {desc: 'Would I Lie to You?, 24/7', title: 'Would I Lie to You?'}}
+'name:x men movies': {blocks: {desc: 'X Men Movies, 24/7', title: X Men Movies}}
+'name:x musa': {blocks: {desc: 'X-Musa, 24/7', title: X-Musa}}
+'name:yoga exercise': {blocks: {desc: 'Yoga Exercise, 24/7', title: Yoga Exercise}}
+'name:young dracula': {blocks: {desc: 'Young Dracula, 24/7', title: Young Dracula}}
+'name:young sheldon': {blocks: {desc: 'Young Sheldon, 24/7', title: Young Sheldon}}
