@@ -78,7 +78,7 @@ class Entry:
     @property
     def out_id(self) -> str:
         """Identifier a player uses to link this entry to the guide (playlist is never modified)."""
-        return self.tvg_id or self.tvg_name or self.name
+        return self.__dict__.get("out_override") or self.tvg_id or self.tvg_name or self.name
 
 
 def iter_live_entries(path):

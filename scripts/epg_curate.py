@@ -98,6 +98,54 @@ def load_yaml(path) -> dict:
 
 # ---------------------------------------------------------------- id collisions
 
+WEST_RE = re.compile(r"\b(west|pacific)\b", re.I)
+
+
+def west_feeds(parents, idx, cfg):
+    """West/Pacific feeds of US cable and premium networks. A West feed gets its own guide entry: the real
+    West/Pacific listing when one is matched, otherwise the East channel's listings shifted 3 hours later.
+    When the playlist gives West the same tvg-id as another channel, the West entry is published under the
+    channel's own name instead (one schedule per identifier)."""
+    skip_groups = {g.upper() for g in cfg.get("west_shift_skip_groups", [])}
+    no_shift = set(cfg.get("west_no_shift", []))
+    owners = collections.defaultdict(set)
+    for p in parents.values():
+        for e in p.children:
+            if e.tvg_id:
+                owners[e.tvg_id].add(p.key)
+    done = []
+    for p in list(parents.values()):
+        if p.kind not in ("linear", "loop") or p.scope != "us" or not WEST_RE.search(p.key) or p.key in no_shift:
+            continue
+        if any(e.group.strip().upper() in skip_groups for e in p.children):
+            continue
+        east = None
+        for k in (WEST_RE.sub("east", p.key), WEST_RE.sub("", p.key)):
+            k = re.sub(r"\s+", " ", k).strip()
+            q = parents.get(k)
+            if q is not None and q is not p and q.epg_id and q.status not in ("unresolved", "skipped") and not q.epg_shift:
+                east = q
+                break
+        if east is None:
+            continue
+        def core(t):
+            t = WEST_RE.sub(" ", t.lower().replace("&", " and "))
+            t = re.sub(r"\b(us|usa|hd|fhd|uhd|sd|4k|tv|channel|network|east|feed|the)\b|\.us\d*$|^(name|us)\W", " ", t)
+            return re.sub(r"[^a-z0-9]", "", t)
+        ch = idx.channels.get(p.epg_id) if p.epg_id and p.status not in ("unresolved", "skipped") else None
+        own = bool(ch) and bool(ch.names) and bool(WEST_RE.search(ch.names[0])) \
+            and core(ch.names[0]) == core(p.key.split(":", 1)[-1])      # the listing's own name, not an alias
+        if not own:
+            p.epg_id, p.epg_shift, p.status, p.confidence = east.epg_id, 3, "user", "user"
+            p.user_backups = [b for b in backup_ids(east, east.epg_id) if b != east.epg_id]
+            p.reasons = [f"West feed: East listing ({east.names[0] if east.names else east.key}) shifted +3 h"]
+        for e in p.children:
+            if e.tvg_id and len(owners[e.tvg_id]) > 1:
+                e.out_override = e.tvg_name.strip() or e.name.strip()
+        done.append((p.key, "own West listing" if own else "East +3 h"))
+    return done
+
+
 def resolve_collisions(parents, events_ok):
     """Several parents can share one tvg-id/tvg-name. The guide can carry only one schedule per identifier."""
     by_out = collections.defaultdict(list)
@@ -646,6 +694,9 @@ def main():
                     p.status = "resolved" if any(e.idx in events_ok for e in p.children) else "unresolved"
                     p.confidence = "event"
 
+                wf = west_feeds(parents, idx, settings)
+                log(f"[{name}] West feeds: {sum(1 for _, h in wf if h == 'East +3 h')} on East +3 h, "
+                    f"{sum(1 for _, h in wf if h != 'East +3 h')} on their own West listing")
                 assign, collisions = resolve_collisions(parents, events_ok)
 
                 if args.mode == "map":
