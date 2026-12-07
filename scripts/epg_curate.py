@@ -464,10 +464,19 @@ def align_final(channels, events, final):
         for c in lst:
             for s in c.get("sids", []):
                 for tid, tnm, disp in by_sid.get(s, []):
-                    if tid or not tnm or tnm in c["names"] or tnm in taken:
+                    if tnm and ((tid and tid == c["id"]) or (not tid and tnm == c["id"])):
+                        if tnm not in c["names"]:
+                            c["names"] = c["names"] + [tnm]
+                        continue
+                    if not tnm:
+                        continue
+                    # players link by tvg-id first, then by name: give the renamed channel a guide entry under
+                    # its final tvg-id (if no other guide channel uses it) or else under its new name
+                    aid = tid if tid and tid not in taken else tnm
+                    if aid in taken:
                         continue
                     a = dict(c)
-                    a["id"], a["names"] = tnm, [tnm] + ([disp] if disp and disp != tnm else [])
+                    a["id"], a["names"] = aid, [tnm] + ([disp] if disp and disp != tnm else [])
                     a["alias_of"] = c["id"]
                     taken.add(tnm)
                     out.append((lst is events, a))
