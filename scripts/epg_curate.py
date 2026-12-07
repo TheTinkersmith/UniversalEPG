@@ -329,10 +329,24 @@ def load_provenance(path):
         return {}
 
 
-def write_map(name, maps_dir, assign, ev_progs, idx, now):
-    """Static associations for one playlist: guide id -> universal EPG channel(s), plus event listings."""
+PH_EVENT, PH_CHANNEL = "No Event Scheduled", "No EPG Available"
+
+
+def write_map(name, maps_dir, assign, ev_progs, idx, now, parents=None):
+    """Static associations for one playlist: guide id -> universal EPG channel(s), plus event listings.
+    Every other playlist channel in the guide's scope gets a placeholder entry under its own identifier,
+    so players always find an exact match instead of borrowing a look-alike channel's guide."""
     import json
     channels, events = [], []
+    seen = set(assign)
+    for p in (parents or {}).values():
+        for e in p.children:
+            if not e.out_id or e.out_id in seen:
+                continue
+            seen.add(e.out_id)
+            names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
+            channels.append({"id": e.out_id, "names": names, "icon": e.logo, "src": [], "shift": 0, "key": p.key,
+                             "placeholder": PH_EVENT if p.kind == "event" else PH_CHANNEL})
     for out_id, (t, members) in sorted(assign.items()):
         p, e = members[0]
         names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
@@ -349,6 +363,26 @@ def write_map(name, maps_dir, assign, ev_progs, idx, now):
         ch = idx.channels.get(t[0])
         channels.append({"id": out_id, "names": names, "icon": (ch.icon if ch else "") or e.logo,
                          "src": src, "shift": t[1], "key": p.key})
+    final = os.environ.get(f"{name.upper()}_FINAL_PLAYLIST")
+    if final and os.path.exists(final):
+        ids, nms = set(), set()
+        with open(final, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if not line.startswith("#EXTINF"):
+                    continue
+                m = re.search(r'tvg-id="([^"]*)"', line)
+                if m and m.group(1).strip():
+                    ids.add(m.group(1).strip())
+                m = re.search(r'tvg-name="([^"]*)"', line)
+                if m:
+                    nms.add(m.group(1).strip())
+                nms.add(line.rsplit(",", 1)[-1].strip())
+        if ids or nms:
+            keep = lambda c: c["id"] in ids or c["id"].strip() in nms or any(n.strip() in nms for n in c["names"])  # noqa: E731
+            n0 = len(channels) + len(events)
+            channels = [c for c in channels if keep(c)]
+            events = [c for c in events if keep(c)]
+            log(f"[{name}] trimmed to the final playlist ({final}): {len(channels) + len(events)} of {n0} guide channels kept")
     maps_dir.mkdir(parents=True, exist_ok=True)
     data = {"playlist": name, "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
             "channels": channels, "events": events}
@@ -413,11 +447,19 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
         path = out_dir / f"{n}.xml{'.gz' if gz else ''}"
         out = Output(path, gz)
         used_backup = empty = 0
+
+        def placeholder(cid_, names_, icon_, title_):
+            out.channel(cid_, names_, icon_)
+            for s_, st_ in block_times(lo, hi):
+                out.synthetic(cid_, s_, st_, title_, "", "")
         for c in m["channels"]:
             if c.get("blocks"):
                 out.channel(c["id"], c["names"], c["icon"])
                 for s, st in block_times(lo, hi):
                     out.synthetic(c["id"], s, st, c["blocks"]["title"], c["blocks"].get("desc", ""), "Entertainment")
+                continue
+            if c.get("placeholder"):
+                placeholder(c["id"], c["names"], c["icon"], c["placeholder"])
                 continue
             # every source's listings inside the window (shifted); pick the source that covers the next
             # 24 h best, then fill its holes from the other sources (listings that don't overlap)
@@ -438,6 +480,7 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
                     cands.append((i, s, items))
             if not cands:
                 empty += 1
+                placeholder(c["id"], c["names"], c["icon"], PH_CHANNEL)
                 continue
 
             def covered(items, s0, s1):
@@ -468,6 +511,9 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
                 out.fh.write("  " + xml.replace("\x01", cid).replace("\x02", a).replace("\x03", b or ""))
                 out.programmes += 1
         for ev in m["events"]:
+            if not any(in_window(a, b) for a, b, *_ in ev["programmes"]):
+                placeholder(ev["id"], ev["names"], ev["icon"], PH_EVENT)
+                continue
             out.channel(ev["id"], ev["names"], ev["icon"])
             for a, b, title, desc in ev["programmes"]:
                 if not in_window(a, b):
@@ -478,6 +524,10 @@ def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
                              + '    <category lang="en">Sports</category>\n  </programme>\n')
                 out.programmes += 1
         out.close()
+        if gz:      # also publish an uncompressed copy (<name>.xml) for players that need it
+            import gzip
+            with gzip.open(path, "rb") as fi, open(out_dir / f"{n}.xml", "wb") as fo:
+                shutil.copyfileobj(fi, fo, 1024 * 1024)
         log(f"[{n}] map from {m['generated']}: {out.channels} guide channels, {out.programmes} programmes, "
             f"{used_backup} on backup source, {empty} with no listings -> {path}")
 
@@ -599,7 +649,7 @@ def main():
                 assign, collisions = resolve_collisions(parents, events_ok)
 
                 if args.mode == "map":
-                    write_map(name, maps_dir, assign, ev_progs, idx, now)
+                    write_map(name, maps_dir, assign, ev_progs, idx, now, parents)
                     out = None
                     wb_path = workbooks.get(name)
                     if wb_path:

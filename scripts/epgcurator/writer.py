@@ -51,7 +51,8 @@ class Output:
         self.fh.write(f"  <programme start=\"{start.strftime(FMT)}\" stop=\"{stop.strftime(FMT)}\" channel={quoteattr(out_id)}>\n"
                       f"    <title lang=\"en\">{escape(title)}</title>\n"
                       + (f"    <desc lang=\"en\">{escape(desc)}</desc>\n" if desc else "")
-                      + f"    <category lang=\"en\">{escape(category)}</category>\n  </programme>\n")
+                      + (f"    <category lang=\"en\">{escape(category)}</category>\n" if category else "")
+                      + "  </programme>\n")
         self.programmes += 1
 
     def close(self):
