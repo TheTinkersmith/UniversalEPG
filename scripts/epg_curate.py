@@ -427,7 +427,7 @@ def align_final(channels, events, final):
     """Keep only guide channels present in the final (IPTVBoss) playlist. Channels are matched by tvg-id, by name,
     or by provider stream id (URL), so channels renamed in IPTVBoss still match. A renamed channel with no tvg-id
     gets an alias guide channel under its new name, because players link those by name."""
-    ids, nms, by_sid = set(), set(), {}
+    ids, nms, by_sid, by_sid_all = set(), set(), {}, {}
     cur = None
     with open(final, encoding="utf-8", errors="replace") as fh:
         for line in fh:
@@ -448,6 +448,7 @@ def align_final(channels, events, final):
                 tid = (re.search(r'tvg-id="([^"]*)"', cur) or [None, ""])[1].strip()
                 tnm = (re.search(r'tvg-name="([^"]*)"', cur) or [None, ""])[1].strip()
                 by_sid.setdefault(sid, []).append((tid, tnm or cur.rsplit(",", 1)[-1].strip(), cur.rsplit(",", 1)[-1].strip()))
+                by_sid_all.setdefault(sid, []).append((tid, tnm or cur.rsplit(",", 1)[-1].strip(), cur.rsplit(",", 1)[-1].strip(), line))
                 cur = None
     n0 = len(channels) + len(events)
     if not (ids or nms):
@@ -482,6 +483,21 @@ def align_final(channels, events, final):
                     out.append((lst is events, a))
     for is_ev, a in aliases:
         (events if is_ev else channels).append(a)
+    # separator (dummy) channels from the PLACEHOLDERS source: 3-hour blocks titled with the category name
+    seps = 0
+    for s, lst in by_sid_all.items():
+        for tid, tnm, disp, url in lst:
+            if not (re.match(r"https?://localhost/dummy", url) or disp.startswith("#####")):
+                continue
+            title = re.sub(r"^[#\s]+|[#\s]+$", "", disp or tnm) or "Category"
+            sid_ = tid or tnm or disp
+            if not sid_ or sid_ in taken:
+                continue
+            taken.add(sid_)
+            channels.append({"id": sid_, "names": [disp or tnm], "icon": "", "src": [], "shift": 0, "key": "separator",
+                             "blocks": {"title": title, "desc": ""}, "sids": []})
+            seps += 1
+    aliases = aliases + [None] * seps
     return channels, events, n0, len(channels) + len(events), len(aliases)
 
 def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
