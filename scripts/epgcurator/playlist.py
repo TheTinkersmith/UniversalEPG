@@ -70,6 +70,7 @@ class Entry:
     network: str = ""
     event: dict = field(default_factory=dict)
     clean: str = ""             # display name with prefixes stripped
+    sid: str = ""               # provider stream id (last URL path segment), stable across renames
 
     @property
     def label(self) -> str:
@@ -114,8 +115,9 @@ def iter_live_entries(path):
                     break
             head, name = (body[:cut], body[cut + 1:]) if cut >= 0 else (body, "")
             a = dict(ATTR_RE.findall(head))
+            sid = last.rsplit(".", 1)[0] if "." in last else last
             yield Entry(idx=idx, tvg_id=a.get("tvg-id", "").strip(), tvg_name=a.get("tvg-name", "").strip(),
-                        name=name.strip(), group=a.get("group-title", "").strip(), logo=a.get("tvg-logo", ""))
+                        name=name.strip(), group=a.get("group-title", "").strip(), logo=a.get("tvg-logo", ""), sid=sid)
 
 
 def learn_prefixes(names, min_count=5) -> set[str]:

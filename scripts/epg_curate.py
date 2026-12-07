@@ -394,30 +394,46 @@ def write_map(name, maps_dir, assign, ev_progs, idx, now, parents=None):
             seen.add(e.out_id)
             names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
             channels.append({"id": e.out_id, "names": names, "icon": e.logo, "src": [], "shift": 0, "key": p.key,
-                             "placeholder": PH_EVENT if p.kind == "event" else PH_CHANNEL})
+                             "placeholder": PH_EVENT if p.kind == "event" else PH_CHANNEL, "sids": [e.sid]})
     for out_id, (t, members) in sorted(assign.items()):
         p, e = members[0]
+        sids = sorted({m[1].sid for m in members if getattr(m[1], "sid", "")})
         names = [e.label] + ([e.tvg_name] if e.tvg_name and e.tvg_name != e.label else [])
         if t[0] == "event":
-            events.append({"id": out_id, "names": names, "icon": e.logo,
+            events.append({"id": out_id, "names": names, "icon": e.logo, "sids": sids,
                            "programmes": [[s.strftime("%Y%m%d%H%M%S +0000"), st.strftime("%Y%m%d%H%M%S +0000"), title, desc]
                                           for s, st, title, desc in ev_progs[t[1]]]})
             continue
         if t[0] == "blocks":
             channels.append({"id": out_id, "names": names, "icon": e.logo, "src": [], "shift": 0, "key": p.key,
-                             "blocks": p.blocks})
+                             "blocks": p.blocks, "sids": sids})
             continue
         src = [t[0]] + backup_ids(p, t[0])
         ch = idx.channels.get(t[0])
         channels.append({"id": out_id, "names": names, "icon": (ch.icon if ch else "") or e.logo,
-                         "src": src, "shift": t[1], "key": p.key})
+                         "src": src, "shift": t[1], "key": p.key, "sids": sids})
     final = os.environ.get(f"{name.upper()}_FINAL_PLAYLIST")
     if final and os.path.exists(final):
-        ids, nms = set(), set()
-        with open(final, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                if not line.startswith("#EXTINF"):
-                    continue
+        channels, events, n0, n1, na = align_final(channels, events, final)
+        log(f"[{name}] trimmed to the final playlist ({final}): {n1} of {n0} guide channels kept, {na} renamed-channel aliases added")
+    maps_dir.mkdir(parents=True, exist_ok=True)
+    data = {"playlist": name, "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
+            "channels": channels, "events": events}
+    (maps_dir / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+
+def align_final(channels, events, final):
+    """Keep only guide channels present in the final (IPTVBoss) playlist. Channels are matched by tvg-id, by name,
+    or by provider stream id (URL), so channels renamed in IPTVBoss still match. A renamed channel with no tvg-id
+    gets an alias guide channel under its new name, because players link those by name."""
+    ids, nms, by_sid = set(), set(), {}
+    cur = None
+    with open(final, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith("#EXTINF"):
+                cur = line
                 m = re.search(r'tvg-id="([^"]*)"', line)
                 if m and m.group(1).strip():
                     ids.add(m.group(1).strip())
@@ -425,17 +441,39 @@ def write_map(name, maps_dir, assign, ev_progs, idx, now, parents=None):
                 if m:
                     nms.add(m.group(1).strip())
                 nms.add(line.rsplit(",", 1)[-1].strip())
-        if ids or nms:
-            keep = lambda c: c["id"] in ids or c["id"].strip() in nms or any(n.strip() in nms for n in c["names"])  # noqa: E731
-            n0 = len(channels) + len(events)
-            channels = [c for c in channels if keep(c)]
-            events = [c for c in events if keep(c)]
-            log(f"[{name}] trimmed to the final playlist ({final}): {len(channels) + len(events)} of {n0} guide channels kept")
-    maps_dir.mkdir(parents=True, exist_ok=True)
-    data = {"playlist": name, "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
-            "channels": channels, "events": events}
-    (maps_dir / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+                continue
+            if cur and line and not line.startswith("#"):
+                last = line.split("?", 1)[0].rsplit("/", 1)[-1]
+                sid = last.rsplit(".", 1)[0] if "." in last else last
+                tid = (re.search(r'tvg-id="([^"]*)"', cur) or [None, ""])[1].strip()
+                tnm = (re.search(r'tvg-name="([^"]*)"', cur) or [None, ""])[1].strip()
+                by_sid.setdefault(sid, []).append((tid, tnm or cur.rsplit(",", 1)[-1].strip(), cur.rsplit(",", 1)[-1].strip()))
+                cur = None
+    n0 = len(channels) + len(events)
+    if not (ids or nms):
+        return channels, events, n0, n0, 0
 
+    def keep(c):
+        return (c["id"] in ids or c["id"].strip() in nms or any(n.strip() in nms for n in c["names"])
+                or any(s in by_sid for s in c.get("sids", [])))
+    channels = [c for c in channels if keep(c)]
+    events = [c for c in events if keep(c)]
+    taken = {c["id"] for c in channels} | {c["id"] for c in events}
+    aliases = []
+    for lst, out in ((channels, aliases), (events, aliases)):
+        for c in lst:
+            for s in c.get("sids", []):
+                for tid, tnm, disp in by_sid.get(s, []):
+                    if tid or not tnm or tnm in c["names"] or tnm in taken:
+                        continue
+                    a = dict(c)
+                    a["id"], a["names"] = tnm, [tnm] + ([disp] if disp and disp != tnm else [])
+                    a["alias_of"] = c["id"]
+                    taken.add(tnm)
+                    out.append((lst is events, a))
+    for is_ev, a in aliases:
+        (events if is_ev else channels).append(a)
+    return channels, events, n0, len(channels) + len(events), len(aliases)
 
 def apply_maps(cfg, settings, args, out_dir, maps_dir, gz, lo, hi):
     """Build each playlist's guide from its map and the universal EPG (no playlist download)."""
