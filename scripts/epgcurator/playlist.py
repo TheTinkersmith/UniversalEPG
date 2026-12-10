@@ -13,7 +13,9 @@ VOD_EXT = {"mp4", "mkv", "avi", "mpg", "mpeg", "flv", "mov", "wmv", "m4v", "webm
 SEPARATOR_RE = re.compile(r"^\s*(?:[#=*~\-_]{3,}|\.{3,})")
 EVENT_PAREN_RE = re.compile(r"^(?:[A-Z]{2,3}\s*)?\((?P<svc>[^()|]*?)\s+(?P<num>\d{1,4})\)\s*\|\s*(?P<evt>.*)$")  # "US (ESPN+ 001) | ..."
 EVENT_SLOT_RE = re.compile(r"^(?P<svc>[A-Z][A-Z0-9+ ]{1,20}?)\s*\|\s*(?P<num>\d{1,3})\s*-\s*(?P<evt>.*)$")  # "NHL | 01 - 1pm A @ B"
+EVENT_BRACKET_RE = re.compile(r"^[A-Z]{2,3}\s*\|\s*(?P<svc>[A-Za-z][^|]{0,40}?)\s+(?P<num>\d{1,4})\s*\[(?P<evt>[^\[\]]*)\]\s*$")  # "US| ESPN+ 001 [A vs. B (2026-12-08 19:00:00)]", "US| NBA LIVE [KM] 03 [...]"
 EVENT_RE = re.compile(r"^(?P<svc>.*?)\s*(?P<num>\d{1,4})\s*(?:(?:u|f)?hd|sd|hevc)?\s*:\s*(?P<evt>.*)$", re.I)
+RELAY_NOT_RE = re.compile(r"\b(?:vs?\.?|at)\b|@|^\s*(?:no |events? only|tb[ad]\b|off ?air)", re.I)   # matchups / empty slots are not relays
 RELAY_TEXT_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+&'. ]{1,40}$")   # a bare channel name, no time or matchup
 LOOP_RE = re.compile(r"24/7|on[- ]demand|\binfo\s*(?:hd|fhd)?\s*$|\bpremiere\s+\d|\bser(?:ies|eis)\b\s*\d|\breplay\b|\b(?:movies?|originals|series|shows?)\s+\d+\b|cinemania", re.I)
 TEAM_RE = re.compile(r"^(?P<lg>NFL|NBA|NHL|MLB|AHL|MLS|WNBA|NWSL|NCAAF|NCAAB|MILB)\s+TEAMS?\s*[-:]\s*(?P<team>.+)$", re.I)
@@ -176,7 +178,7 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
         elif len(group_tokens) >= 2 and len(group_tokens[1]) <= 4:
             e.region = group_tokens[1].lower()
         else:
-            e.region = ""
+            e.region = "us" if cfg.get("assume_us") else ""
 
         if own_groups and norm_group(e.group) in own_groups:
             e.region = "us"     # group brought into the guide; keys are made group-specific after the loop
@@ -194,9 +196,9 @@ def classify(entries: list[Entry], cfg: dict, prefixes: set[str]):
 
         # ---- kind
         ev = (EVENT_PAREN_RE.match(strip_decor(raw).strip()) or EVENT_SLOT_RE.match(strip_decor(raw).strip())
-              or EVENT_RE.match(clean))
+              or EVENT_BRACKET_RE.match(strip_decor(raw).strip()) or EVENT_RE.match(clean))
         if ev and ev.group("svc").strip() and relay_groups and norm_group(e.group) in relay_groups \
-                and RELAY_TEXT_RE.match(ev.group("evt").strip()):
+                and RELAY_TEXT_RE.match(ev.group("evt").strip()) and not RELAY_NOT_RE.search(ev.group("evt")):
             # "NCAAF 01 : ESPN" -- a numbered slot that relays a regular channel: match it as that channel
             # (own parent key, so decisions for these slots don't touch the regular channel)
             e.clean = ev.group("evt").strip()

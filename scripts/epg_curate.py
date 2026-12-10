@@ -380,7 +380,7 @@ def load_provenance(path):
 PH_EVENT, PH_CHANNEL = "No Event Scheduled", "No EPG Available"
 
 
-def write_map(name, maps_dir, assign, ev_progs, idx, now, parents=None):
+def write_map(name, maps_dir, assign, ev_progs, idx, now, parents=None, pcfg=None):
     """Static associations for one playlist: guide id -> universal EPG channel(s), plus event listings.
     Every other playlist channel in the guide's scope gets a placeholder entry under its own identifier,
     so players always find an exact match instead of borrowing a look-alike channel's guide."""
@@ -416,11 +416,75 @@ def write_map(name, maps_dir, assign, ev_progs, idx, now, parents=None):
     if final and os.path.exists(final):
         channels, events, n0, n1, na = align_final(channels, events, final)
         log(f"[{name}] trimmed to the final playlist ({final}): {n1} of {n0} guide channels kept, {na} renamed-channel aliases added")
+        inh = (pcfg or {}).get("inherit_from")
+        if inh:
+            channels, n_in = inherit_channels(channels, events, maps_dir / f"{inh}.json", final)
+            log(f"[{name}] {n_in} channels take the guide assignment of playlist '{inh}' (same tvg-id or name in both final playlists)")
     maps_dir.mkdir(parents=True, exist_ok=True)
     data = {"playlist": name, "generated": now.strftime("%Y-%m-%d %H:%M UTC"),
             "channels": channels, "events": events}
     (maps_dir / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
 
+
+
+def inherit_channels(channels, events, other_map, final):
+    """Give each final-playlist channel the guide of the same channel (same tvg-id, else same name) in another
+    playlist's map, e.g. a backup playlist whose channels were named after the main one. Event channels and
+    separators keep their own guide. The other playlist's assignment wins, so its decisions carry over.
+    A channel with the other playlist's tvg-id gets that entry under the tvg-id; one matched by name gets it under
+    its tvg-id when no other channel in the final playlist shares it, else under its name."""
+    import json
+    if not other_map.exists():
+        log(f"inherit: {other_map} not found; skipped")
+        return channels, 0
+    other = json.loads(other_map.read_text(encoding="utf-8"))
+    by_id, by_name = {}, {}
+    for c in other.get("channels", []):
+        if not (c.get("src") or (c.get("blocks") and c.get("key") != "separator")):
+            continue            # placeholders and separators are not inherited
+        by_id.setdefault(c["id"], c)
+        for n in c.get("names", []):
+            by_name.setdefault(n.strip(), c)
+    ev_ids = {e["id"] for e in events}
+    rows, cur = [], None
+    with open(final, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith("#EXTINF"):
+                cur = line
+                continue
+            if not cur or not line or line.startswith("#"):
+                continue
+            ext, cur = cur, None
+            disp = ext.rsplit(",", 1)[-1].strip()
+            if re.match(r"https?://localhost/dummy", line) or disp.startswith("#####"):
+                continue
+            tid = (re.search(r'tvg-id="([^"]*)"', ext) or [None, ""])[1].strip()
+            tnm = (re.search(r'tvg-name="([^"]*)"', ext) or [None, ""])[1].strip() or disp
+            last = line.split("?", 1)[0].rsplit("/", 1)[-1]
+            rows.append((tid, tnm, disp, last.rsplit(".", 1)[0] if "." in last else last))
+    tid_n = collections.Counter(t for t, _, _, _ in rows if t)
+    new = {}
+    for tid, tnm, disp, sid in rows:
+        if (tid and tid in ev_ids) or tnm in ev_ids:
+            continue
+        if tid and tid in by_id:            # same tvg-id as the other playlist: mirror its entry exactly
+            src, oid = by_id[tid], tid
+        else:
+            src = by_name.get(tnm) or by_name.get(disp)
+            oid = tid if tid and tid_n[tid] == 1 else tnm
+        if not src:
+            continue
+        if not oid:
+            continue
+        c = {k: v for k, v in src.items() if k != "alias_of"}
+        if oid in new:
+            continue
+        c["id"], c["names"] = oid, [tnm] + ([disp] if disp != tnm else [])
+        c["sids"], c["inherited"] = [sid], True
+        new[oid] = c
+    channels = [c for c in channels if c["id"] not in new] + list(new.values())
+    return channels, len(new)
 
 
 def align_final(channels, events, final):
@@ -763,7 +827,7 @@ def main():
                 assign, collisions = resolve_collisions(parents, events_ok)
 
                 if args.mode == "map":
-                    write_map(name, maps_dir, assign, ev_progs, idx, now, parents)
+                    write_map(name, maps_dir, assign, ev_progs, idx, now, parents, pcfg)
                     out = None
                     wb_path = workbooks.get(name)
                     if wb_path:

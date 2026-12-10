@@ -17,7 +17,11 @@ LEAD_RE = re.compile(r"^(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm)\b", re.
 A2_RE = re.compile(MON + r"\.?\s+\d{1,2}\s*[–—\-,]?\s*(?P<t1>\d{1,2}(?::\d{2})?\s*(?:AM|PM))\s*/\s*(?P<t2>\d{1,2}(?::\d{2})?\s*(?:AM|PM)\s*(?:ET|EST|EDT))", re.I)
 CET_RE = re.compile(r"(?P<h>\d{1,2}):(?P<m>\d{2})\s*(?:CET|CEST)\b", re.I)
 CE_TZ = ZoneInfo("Europe/Madrid")
-EMPTY_RE = re.compile(r"^(?:no event|no match|no events?|off ?air|nothing|tba|tbd|coming soon|offline)\b", re.I)
+EMPTY_RE = re.compile(r"^(?:no event|no match|no events?|off ?air|nothing|tba|tbd|coming soon|offline|events? only|name)\b", re.I)
+# no time-zone label (ET assumed): "A vs B @ Dec 8 7:30 PM", "Thu May 15th 7:00PM", trailing "... 6pm" / "... 8:00 pm"
+A3_RE = re.compile(r"(?:@\s*|\|\s*|\b(?:MON|TUE|WED|THU|FRI|SAT|SUN)[A-Z]*\.?\s+)?" + MON + r"\.?\s+(?P<day>\d{1,2})(?:st|nd|rd|th)?\s*[–—\-,]?\s*(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>AM|PM)\b", re.I)
+TRAIL_RE = re.compile(r"\s(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm)\s*$", re.I)
+PIPE_TAGS_RE = re.compile(r"\s*\|\s*(?:UPCOMING|GAME REPLAYS?|REPLAY|LIVE)\s*(?=\||$)", re.I)
 
 
 def _year_for(month: int, day: int, now: datetime) -> int:
@@ -34,8 +38,8 @@ def _year_for(month: int, day: int, now: datetime) -> int:
 
 def parse_event(text: str, now: datetime):
     """Return (title, start_utc or None). now must be timezone-aware."""
-    t = (text or "").strip(" :-–—")
-    if not t or EMPTY_RE.match(t):
+    t = PIPE_TAGS_RE.sub("", (text or "")).strip(" :-–—|*")
+    if not t or EMPTY_RE.match(t) or re.fullmatch(r"(?i)tbd\s+vs\.?\s+tbd.*", t):
         return "", None
     now_et = now.astimezone(ET_TZ)
     start = None
@@ -78,6 +82,20 @@ def parse_event(text: str, now: datetime):
                     if start < now_et - timedelta(hours=12):
                         start += timedelta(days=1)
                     cut = m.start()
+                elif A3_RE.search(t):
+                    m = A3_RE.search(t)
+                    mon = MONTHS[m.group("mon")[:3].upper()]
+                    day = int(m.group("day"))
+                    h = int(m.group("h")) % 12 + (12 if m.group("ap").upper() == "PM" else 0)
+                    start = datetime(_year_for(mon, day, now_et), mon, day, h, int(m.group("m") or 0), tzinfo=ET_TZ)
+                    cut = m.start()
+                elif TRAIL_RE.search(t):
+                    m = TRAIL_RE.search(t)
+                    h = int(m.group("h")) % 12 + (12 if m.group("ap").upper() == "PM" else 0)
+                    start = now_et.replace(hour=h, minute=int(m.group("m") or 0), second=0, microsecond=0)
+                    if start < now_et - timedelta(hours=12):
+                        start += timedelta(days=1)
+                    cut = m.start()
                 else:
                     m = LEAD_RE.match(t)
                     if m:
@@ -87,7 +105,7 @@ def parse_event(text: str, now: datetime):
                             start += timedelta(days=1)
                         t = t[m.end():].strip()
                     cut = len(t)
-    title = re.sub(r"[\s\-–—:/]+$", "", t[:cut]).strip()
+    title = re.sub(r"[\s\-–—:/@|*]+$", "", t[:cut]).strip()
     title = re.sub(r"\s+", " ", title) or t
     return title, (start.astimezone(timezone.utc) if start else None)
 
