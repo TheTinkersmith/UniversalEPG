@@ -1,6 +1,6 @@
 {
 "playlist": "megaott",
-"generated": "2026-12-30 09:00 UTC",
+"generated": "2026-12-31 09:00 UTC",
 "channels": [
 {
 "id": "Music Choice 80s",
@@ -16705,6 +16705,34 @@
 ]
 },
 {
+"id": "US - PEACOCK 71 : PNC CHAMPIONSHIP PRO AM – 1:00 PM ET / 6:00 PM UK",
+"names": [
+"US| PEACOCK PPV 071 [Performance View: MIA vs. DAL (2026-12-29 19:30:00)]"
+],
+"icon": "https://lo1.in/ppvs/psbk.png",
+"src": [],
+"shift": 0,
+"key": "event:3558",
+"placeholder": "No Event Scheduled",
+"sids": [
+"1257206"
+]
+},
+{
+"id": "US - PEACOCK 72 : PNC CHAMPIONSHIP DAY 1 – 1:00 PM ET / 6:00 PM UK",
+"names": [
+"US| PEACOCK PPV 072 [Performance View: HOU vs. LAL (2026-12-29 22:30:00)]"
+],
+"icon": "https://lo1.in/ppvs/psbk.png",
+"src": [],
+"shift": 0,
+"key": "event:3559",
+"placeholder": "No Event Scheduled",
+"sids": [
+"1257205"
+]
+},
+{
 "id": "US| PEACOCK PPV 097 [Performance View: UTA vs. DEN (2027-01-19 22:00:00)]",
 "names": [
 "US| PEACOCK PPV 097 [Performance View: UTA vs. DEN (2027-01-19 22:00:00)]"
@@ -16831,20 +16859,6 @@
 ]
 },
 {
-"id": "ATALANTA.SerieA",
-"names": [
-"US| PARAMOUNT PPV 012 [Riga FC vs. Atalanta (2026-12-10 13:00:50)]"
-],
-"icon": "https://lo1.in/us/prmm.png",
-"src": [],
-"shift": 0,
-"key": "event:3600",
-"placeholder": "No Event Scheduled",
-"sids": [
-"1240688"
-]
-},
-{
 "id": "UDINESE.SerieA",
 "names": [
 "US| PARAMOUNT PPV 013 [Getafe vs. Inter Escaldes (2026-12-10 13:00:55)]"
@@ -16856,34 +16870,6 @@
 "placeholder": "No Event Scheduled",
 "sids": [
 "1240687"
-]
-},
-{
-"id": "MILAN.SerieA",
-"names": [
-"US| PARAMOUNT PPV 014 [Freiburg vs. Panathinaikos (2026-12-10 13:01:00)]"
-],
-"icon": "https://lo1.in/us/prmm.png",
-"src": [],
-"shift": 0,
-"key": "event:3602",
-"placeholder": "No Event Scheduled",
-"sids": [
-"1240686"
-]
-},
-{
-"id": "FIORENTINA.SerieA",
-"names": [
-"US| PARAMOUNT PPV 016 [L. Red Imps vs. FC Midtjylland (2026-12-10 13:01:10)]"
-],
-"icon": "https://lo1.in/us/prmm.png",
-"src": [],
-"shift": 0,
-"key": "event:3604",
-"placeholder": "No Event Scheduled",
-"sids": [
-"1240684"
 ]
 },
 {
@@ -17052,20 +17038,6 @@
 "placeholder": "No Event Scheduled",
 "sids": [
 "1240662"
-]
-},
-{
-"id": "JUVENTUS.SerieA",
-"names": [
-"US| PARAMOUNT PPV 039 [Udinese vs. Frosinone (2026-12-11 15:35:00)]"
-],
-"icon": "https://lo1.in/us/prmm.png",
-"src": [],
-"shift": 0,
-"key": "event:3627",
-"placeholder": "No Event Scheduled",
-"sids": [
-"1240661"
 ]
 },
 {
@@ -17276,20 +17248,6 @@
 "placeholder": "No Event Scheduled",
 "sids": [
 "1240627"
-]
-},
-{
-"id": "BOLOGNA.SerieA",
-"names": [
-"US| PARAMOUNT PPV 079 [Roma vs. Juventus (2026-12-19 15:35:00)]"
-],
-"icon": "https://lo1.in/us/prmm.png",
-"src": [],
-"shift": 0,
-"key": "event:3667",
-"placeholder": "No Event Scheduled",
-"sids": [
-"1240621"
 ]
 },
 {
@@ -22280,9 +22238,9 @@
 ],
 "icon": "http://dtil.tmsimg.com/assets/s28708_ll_h15_ac.png?w=360&h=270",
 "src": [
+"KHGI-DT.us_locals1",
 "KHGI-LD.us_locals1",
-"KHGI-CD.us_locals1",
-"KHGI-DT.us_locals1"
+"KHGI-CD.us_locals1"
 ],
 "shift": 0,
 "key": "local:KHGI:abc",
@@ -22376,8 +22334,8 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/acc2631dfc555b5e8cf100c66efdaff1/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1727920330980_AtTheMovies_HUD.png",
 "src": [
 "acc2631dfc555b5e8cf100c66efdaff1",
-"AtTheMovies.us",
-"6a1610bebdf296985fd95603-66a2c1370b91165254efdb3c"
+"6a1610bebdf296985fd95603-66a2c1370b91165254efdb3c",
+"AtTheMovies.us"
 ],
 "shift": 0,
 "key": "name:at the movies",
@@ -22390,7 +22348,7 @@
 "names": [
 "Ax Men"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU1800001SP_20260812T040435SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU1800001SP_20260812T040435SQUARE.png",
 "src": [
 "AU1800001SP",
 "NZ16000027X",
@@ -22409,8 +22367,8 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/1e92ab4a-8016-45ef-8f59-1190695f2c6a/BBC_COMEDY_PLEX_BRAND_CHANNEL_Logo_Light_1500X1000_Caitlin_Schiffer.png",
 "src": [
-"647f8d22a2fc3fadb4721685-65622fb65dbccec83a87b643",
-"6a1610bebdf296985fd95603-65622fb65dbccec83a87b643"
+"6a1610bebdf296985fd95603-65622fb65dbccec83a87b643",
+"647f8d22a2fc3fadb4721685-65622fb65dbccec83a87b643"
 ],
 "shift": 0,
 "key": "name:bbc comedy",
@@ -22425,8 +22383,8 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/f6b8b55c-c48b-4f01-b357-5c9d62779cd8/BBC_GAME_SHOWS_PLEX_BRAND_CHANNEL_Logo_Light_1500X1000_Caitlin_Schiffer.png",
 "src": [
-"647f8d22a2fc3fadb4721685-656229e4b7d737841f30a4fb",
-"6a1610bebdf296985fd95603-656229e4b7d737841f30a4fb"
+"6a1610bebdf296985fd95603-656229e4b7d737841f30a4fb",
+"647f8d22a2fc3fadb4721685-656229e4b7d737841f30a4fb"
 ],
 "shift": 0,
 "key": "name:bbc game shows",
@@ -22441,8 +22399,8 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/3b627a5e-4c24-4f70-8392-f6d7c5080bee/BBC_SCI-FI_PLEX_BRAND_CHANNEL_Logo_Light_1500X1000_Caitlin_Schiffer.png",
 "src": [
-"647f8d22a2fc3fadb4721685-65622ac05dbccec83a87b641",
-"6a1610bebdf296985fd95603-65622ac05dbccec83a87b641"
+"6a1610bebdf296985fd95603-65622ac05dbccec83a87b641",
+"647f8d22a2fc3fadb4721685-65622ac05dbccec83a87b641"
 ],
 "shift": 0,
 "key": "name:bbc sci fi",
@@ -22455,11 +22413,11 @@
 "names": [
 "Baby Shark"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4900012F9_20260915T042052SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/AU1700010CS_20261006T041907SQUARE.png",
 "src": [
+"AU1700010CS",
 "IN4900012F9",
-"GB1700005U8",
-"AU1700010CS"
+"NZ170001129"
 ],
 "shift": 0,
 "key": "name:baby shark",
@@ -22472,9 +22430,8 @@
 "names": [
 "Backstage"
 ],
-"icon": "https://i.imgur.com/qcTNvNU.png",
+"icon": "https://github.com/K-yzu/Logos/blob/main/TV:UK/Prime%20Video.png?raw=true",
 "src": [
-"Backstage.us",
 "backstage.us"
 ],
 "shift": 0,
@@ -22503,7 +22460,7 @@
 "names": [
 "Blippi"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA210000188_20260805T004404SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA210000188_20260805T004404SQUARE.png",
 "src": [
 "CA210000188",
 "US9000032J"
@@ -22519,10 +22476,10 @@
 "names": [
 "CBS 12 Chico/Redding (KHSL)"
 ],
-"icon": "http://dtil.tmsimg.com/assets/s28711_ll_h15_ab.png?w=360&h=270",
+"icon": "http://dtil.tmsimg.com/assets/s10098_ll_h15_ac.png?w=360&h=270",
 "src": [
-"KHSL-DT.us_locals1",
 "KHSL-LD.us_locals1",
+"KHSL-DT.us_locals1",
 "khsldt.us"
 ],
 "shift": 0,
@@ -22540,7 +22497,7 @@
 "src": [
 "CBS.Sports.HQ.us2",
 "1337f5ac77595895bbaf16d1dd75f377",
-"108919.SamsungTVPlus"
+"1337f5ac77595895bbaf16d1dd75f377.Roku"
 ],
 "shift": 0,
 "key": "name:cbs sports",
@@ -22585,11 +22542,11 @@
 "names": [
 "CBS Sports Golazo Network"
 ],
-"icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/b18a1af4fa8b5c58acd43dbc2cf5cc9f/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1688165137121_1678916385860_GOLAZO_EPG_InfoHUD.png",
+"icon": "https://logo.m3uassets.com/cbssportsgolazonetwork.png",
 "src": [
-"b18a1af4fa8b5c58acd43dbc2cf5cc9f",
+"cbssportsgolazonetwork.us",
 "CBS.Sports.Golazo.Network.us2",
-"US100000704"
+"b18a1af4fa8b5c58acd43dbc2cf5cc9f"
 ],
 "shift": 0,
 "key": "name:cbs sports golazo network",
@@ -22765,7 +22722,7 @@
 "names": [
 "Comedy Central West"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s62420_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/64599/s62420_ld_h15_ab.png",
 "src": [
 "I249.64599.schedulesdirect.org"
 ],
@@ -22782,9 +22739,9 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/e6696e27-0079-499b-b4c9-b31300a4b511/FilmRise_CornerGas_Logo_FullColor.png",
 "src": [
+"6a1610bebdf296985fd95603-66ce3cf459062698a13c39df",
 "5e20b730f2f8d5003d739db7-66ce3cf459062698a13c39df",
-"64305451fc3be5947773c339-66ce3cf459062698a13c39df",
-"6a1610bebdf296985fd95603-66ce3cf459062698a13c39df"
+"697140a85d851f5e69414688-66ce3cf459062698a13c39df"
 ],
 "shift": 0,
 "key": "name:corner gas",
@@ -22797,7 +22754,7 @@
 "names": [
 "Crime & Justice"
 ],
-"icon": "https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD260000189_20250107T030614SQUARE.png&h=250",
+"icon": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBD260000189_20250107T030614SQUARE.png",
 "src": [
 "GBBD260000189"
 ],
@@ -22830,7 +22787,6 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/e9b7110443305dea8b639880920644f9/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1727920399564_CrimeScenes_HUD.png",
 "src": [
 "e9b7110443305dea8b639880920644f9",
-"6ad79f775db95e3dac2ae44c",
 "715949"
 ],
 "shift": 0,
@@ -22845,11 +22801,11 @@
 "DuckTales (1987)",
 "DuckTales (2017)"
 ],
-"icon": "https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IEBD90000593_20250107T025753SQUARE.png&h=250",
+"icon": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/NOBD9000057B_20250708T031102SQUARE.png",
 "src": [
-"IEBD90000593",
 "NOBD9000057B",
-"AUBD3800001VH"
+"CA3400004MA",
+"DKBD9000019W"
 ],
 "shift": 0,
 "key": "name:ducktales",
@@ -22878,11 +22834,11 @@
 "names": [
 "Dungeons & Dragons"
 ],
-"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA34000054K_20260421T141204SQUARE.png",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/CA34000054K_20260421T141204.png",
 "src": [
 "CA34000054K",
-"US3400005I4",
-"DungeonsDragonsAdventures.us"
+"DungeonsDragonsAdventures.us",
+"US3400005I4"
 ],
 "shift": 0,
 "key": "name:dungeons and dragons",
@@ -22928,10 +22884,10 @@
 "names": [
 "ESPNews (Backup)"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s16485_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/59976/s59976_ld_h15_aa.png",
 "src": [
-"I207.16485.schedulesdirect.org",
 "I207.59976.schedulesdirect.org",
+"I207.16485.schedulesdirect.org",
 "ESPNEWS.HD.us2"
 ],
 "shift": 0,
@@ -23104,11 +23060,11 @@
 "names": [
 "FailArmy"
 ],
-"icon": "https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ITBA1400001QN_20260210T040120SQUARE.png&h=250",
+"icon": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ESBA1400006NP_20260210T035845SQUARE.png",
 "src": [
-"ITBA1400001QN",
-"SEBB600014LO",
-"CHAJ32000026J"
+"ESBA1400006NP",
+"CHAJ32000026J",
+"NLBB600014S4"
 ],
 "shift": 0,
 "key": "name:failarmy",
@@ -23123,9 +23079,9 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/2355a75e-cc71-4f8c-89bb-69587e8e4fc6/5thcd2457359e3d9e7c617b0296c36feb09OG_RDX_Color.png",
 "src": [
-"647f8d22a2fc3fadb4721685-64106a1075be345a863fe0d7",
-"6a1610bebdf296985fd95603-64106a1075be345a863fe0d7",
-"697140a85d851f5e69414688-64106a1075be345a863fe0d7"
+"697140a85d851f5e69414688-64106a1075be345a863fe0d7",
+"5e20b730f2f8d5003d739db7-64106a1075be345a863fe0d7",
+"64305451fc3be5947773c339-64106a1075be345a863fe0d7"
 ],
 "shift": 0,
 "key": "name:fifth gear",
@@ -23185,9 +23141,11 @@
 "names": [
 "Fireplace"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/KRBD44000025L_20260422T013535SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/KRBD44000025L_20260422T013535SQUARE.png",
 "src": [
-"KRBD44000025L"
+"KRBD44000025L",
+"MX1300021UO",
+"IT2200001FW"
 ],
 "shift": 0,
 "key": "name:fireplace",
@@ -23202,8 +23160,8 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/cc7e7351-9dd7-4844-830d-f111796b50e1/FilmRise_ForensicFiles_Color_Logo.png",
 "src": [
-"697140a85d851f5e69414688-68db6db222efe0c218a90a9d",
-"5e20b730f2f8d5003d739db7-68db6db222efe0c218a90a9d"
+"5e20b730f2f8d5003d739db7-68db6db222efe0c218a90a9d",
+"697140a85d851f5e69414688-68db6db222efe0c218a90a9d"
 ],
 "shift": 0,
 "key": "name:forensic files",
@@ -23251,8 +23209,8 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/e08aa3af93f95c9db062ce237e90f6d1/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1764960071124_golfpass-fclogo-72-dpi-260-x-147-260-147-roku-hud-logo-center-align-efefef-w-trans-bkgd-1.png",
 "src": [
 "e08aa3af93f95c9db062ce237e90f6d1",
-"GolfPass.us",
-"golfpass.us"
+"65493029ab052400089e9d2f",
+"99951462"
 ],
 "shift": 0,
 "key": "name:golf pass",
@@ -23313,8 +23271,8 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/42b035f7-d085-4605-89e2-fb708c3e1794/JudgeNosey_Logo_Color-whitetxt.png",
 "src": [
-"608049aefa2b8ae93c2c3a63-5f0ff262d71dcb00449ec018",
-"64305451fc3be5947773c339-5f0ff262d71dcb00449ec018",
+"647f8d22a2fc3fadb4721685-5f0ff262d71dcb00449ec018",
+"697140a85d851f5e69414688-5f0ff262d71dcb00449ec018",
 "643054b1fc3be59477853717-5f0ff262d71dcb00449ec018"
 ],
 "shift": 0,
@@ -23374,7 +23332,7 @@
 "names": [
 "Kitchen Nightmares UK"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBA3000042O6_20260804T045733SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBA3000042O6_20260804T045733SQUARE.png",
 "src": [
 "USBA3000042O6"
 ],
@@ -23389,7 +23347,7 @@
 "names": [
 "Kitchen Nightmares US"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBA3000042O6_20260804T045733SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBA3000042O6_20260804T045733SQUARE.png",
 "src": [
 "USBA3000042O6"
 ],
@@ -23467,7 +23425,7 @@
 "names": [
 "MeTV West"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s70436_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/70436/s70436_ld_h15_ac.png",
 "src": [
 "I77.70436.schedulesdirect.org",
 "metv.us",
@@ -23484,7 +23442,7 @@
 "names": [
 "MoreMax West"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/GNLZZGG0029CKC8.png_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/59373/GNLZZGG0029CKC9.png",
 "src": [
 "I517.59373.schedulesdirect.org",
 "moremax.us"
@@ -23564,7 +23522,8 @@
 "icon": "https://i.imgur.com/8KWjY4o.png",
 "src": [
 "MysteryScienceTheater3000.us",
-"US4500004SQ"
+"US4500004SQ",
+"mysterysciencetheater3000.us"
 ],
 "shift": 0,
 "key": "name:mystery science theater 3000",
@@ -23577,11 +23536,11 @@
 "names": [
 "MythBusters"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/SG2900001IQ_20261006T043822SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/SG2900001IQ_20261006T043822SQUARE.png",
 "src": [
 "SG2900001IQ",
 "NZBD1800005PV",
-"PH29000026P"
+"AUBD18000182E"
 ],
 "shift": 0,
 "key": "name:mythbusters",
@@ -23610,9 +23569,8 @@
 "names": [
 "NBC LX Home"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBB40000028E_20250325T014929SQUARE.png&h=250",
+"icon": "https://upload.wikimedia.org/wikipedia/commons/7/70/NBC_LX_Home_2023.svg",
 "src": [
-"USBB40000028E",
 "NBCLXHome.us"
 ],
 "shift": 0,
@@ -23626,9 +23584,9 @@
 "names": [
 "NBC New York News"
 ],
-"icon": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcommerce.nbcuni.com%2Fpublic%2Fstrapi-smart-microsite-uploads%2FPeacock_logo_high_050c0fd152.png&f=1&nofb=1&ipt=4db336ea278cd885e32cd6cd5fe923354130c061821d67569e13f302aeee1c77",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1300014R0_20260421T143921.png",
 "src": [
-"news12newyork.us"
+"USBC1300014R0"
 ],
 "shift": 0,
 "key": "name:nbc new york news",
@@ -23850,7 +23808,7 @@
 "names": [
 "NBC Los Angeles News"
 ],
-"icon": "https://go4.pw/USA/nbc.png",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/10/USBC1300007Z8_20260421T143634.png",
 "src": [
 "USBC1300007Z8",
 "65790cda6e4f6a0008768764"
@@ -23882,8 +23840,7 @@
 {
 "id": "NBCSportsCaliforniaPlus.us1",
 "names": [
-"NBC Sports California Plus",
-"NBC Sports California Plus 2"
+"NBC Sports California Plus"
 ],
 "icon": "http://dtil.tmsimg.com/assets/s92393_ll_h15_ab.png?w=360&h=270",
 "src": [
@@ -23892,7 +23849,6 @@
 "shift": 0,
 "key": "name:nbc sports california plus",
 "sids": [
-"32155",
 "32244"
 ]
 },
@@ -23920,8 +23876,8 @@
 "icon": "http://dtil.tmsimg.com/assets/s10991_ll_h15_ad.png?w=360&h=270",
 "src": [
 "WAGT-CD.us_locals1",
-"wagtsd.us",
-"wagtcd.us"
+"wagtcd.us",
+"wagtsd.us"
 ],
 "shift": 0,
 "key": "local:WAGT:nbc",
@@ -24016,7 +23972,7 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/6abe7dcc96d5d834853c8d1c93d97230/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1727118344457_N12NY_Roku_Info_HUD.png",
 "src": [
 "6abe7dcc96d5d834853c8d1c93d97230",
-"news12newyork.us",
+"News12NewYork.us",
 "USBC1500001FW"
 ],
 "shift": 0,
@@ -24047,7 +24003,7 @@
 "names": [
 "Nickelodeon West"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s11006_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/11007/s11006_ld_h15_ab.png",
 "src": [
 "I300.11007.schedulesdirect.org"
 ],
@@ -24112,8 +24068,8 @@
 ],
 "icon": "http://dtil.tmsimg.com/assets/s32356_ll_h15_ac.png?w=360&h=270",
 "src": [
-"KBTC-DT.us_locals1",
 "KBTC-LD.us_locals1",
+"KBTC-DT.us_locals1",
 "kbtc.us"
 ],
 "shift": 0,
@@ -24127,10 +24083,10 @@
 "names": [
 "Paramount+ with Showtime West"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s11115_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/21868/s21868_ll_h15_ad.png",
 "src": [
-"I545.11115.schedulesdirect.org",
 "I545.21868.schedulesdirect.org",
+"I545.11115.schedulesdirect.org",
 "Paramount+.with.Showtime.HD.us2"
 ],
 "shift": 3,
@@ -24144,11 +24100,11 @@
 "names": [
 "PokerGO"
 ],
-"icon": "https://logo.m3uassets.com/pokergo.png",
+"icon": "https://provider-static.plex.tv/epg/cms/production/a2ff31a8-9b9a-4b7b-9aa5-71c0bc166632/1500x1000_LightBG_-_Aidan_Perrizo_white.png",
 "src": [
-"PokerGO.us",
-"PokerGo.us",
-"5fc54366b04b2300072e31af"
+"64305451fc3be5947773c339-64ac687b4192b4e1bab96279",
+"6430aa45fc3be5947780904e-64ac687b4192b4e1bab96279",
+"697140a85d851f5e69414688-64ac687b4192b4e1bab96279"
 ],
 "shift": 0,
 "key": "name:pokergo",
@@ -24161,11 +24117,9 @@
 "names": [
 "Project Runway"
 ],
-"icon": "https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/NO500005JI_20260505T040211SQUARE.png&h=250",
+"icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/b7d8f61f313458c58e670180f0e3ce21/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1700173029602_1655147211142_ProjectRunway_HUD.png",
 "src": [
-"NO500005JI",
-"DK500003C6",
-"FI500003FI"
+"b7d8f61f313458c58e670180f0e3ce21"
 ],
 "shift": 0,
 "key": "name:project runway",
@@ -24208,11 +24162,11 @@
 "names": [
 "Real Crime"
 ],
-"icon": "https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/SEBC4700002D4_20250114T073557SQUARE.png&h=250",
+"icon": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/NLBC47000032B_20250114T081555SQUARE.png",
 "src": [
-"SEBC4700002D4",
-"FIBD9000018T",
-"NOBD900002PG"
+"NLBC47000032B",
+"DKBD8000036H",
+"FIBD9000018T"
 ],
 "shift": 0,
 "key": "name:real crime",
@@ -24228,8 +24182,8 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/8abbea29b86a5a5da299c7ef2e288cab/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1733326414482_ReelzFI_260x147_v1.png",
 "src": [
 "8abbea29b86a5a5da299c7ef2e288cab",
-"99991368",
-"641290"
+"ReelzFamousInfamous.us",
+"USBB3200001MG"
 ],
 "shift": 0,
 "key": "name:reelz famous and infamous",
@@ -24275,10 +24229,9 @@
 "names": [
 "RiffTrax"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USAJ3504706A_20260609T214530SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USAJ3504706A_20260609T214530SQUARE.png",
 "src": [
 "USAJ3504706A",
-"RiffTrax.us",
 "rifftrax.us"
 ],
 "shift": 0,
@@ -24292,10 +24245,9 @@
 "names": [
 "Say Yes to the Dress"
 ],
-"icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602",
+"icon": "https://provider-static.plex.tv/epg/cms/production/9298385b-b248-4e3b-87ee-fba261db99f9/SYTTD_Logo_Dark_1500x1000.png",
 "src": [
-"SayYesToTheDress.us",
-"a5de566e8ec2f3736be8a9db178f2689"
+"6a1610bebdf296985fd95603-66a1ae9e77649467da169f0e"
 ],
 "shift": 0,
 "key": "name:say yes to the dress",
@@ -24323,10 +24275,10 @@
 "names": [
 "Screambox TV"
 ],
-"icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602",
+"icon": "https://i.imgur.com/MghRT59.png",
 "src": [
 "ScreamboxTV.us",
-"6a1610bebdf296985fd95603-641db53c2f7a0fca29488c99",
+"screamboxtv.us",
 "647f8d22a2fc3fadb4721685-641db53c2f7a0fca29488c99"
 ],
 "shift": 0,
@@ -24355,11 +24307,11 @@
 "names": [
 "Showtime West"
 ],
-"icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602",
+"icon": "https://logo.m3uassets.com/showtime.png",
 "src": [
-"Paramount+withShowtimePacific.us"
+"showtime.us"
 ],
-"shift": 0,
+"shift": 3,
 "key": "name:showtime west",
 "sids": [
 "5298"
@@ -24373,8 +24325,8 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/498b53f6f63455bbba27754ceb5fcefc/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1788370948268_US_ROKU_SONIC_INFOHUD_260x147.png",
 "src": [
 "498b53f6f63455bbba27754ceb5fcefc",
-"NZ10000059K",
-"GB370000369"
+"GB370000369",
+"NZ10000059K"
 ],
 "shift": 0,
 "key": "name:sonic",
@@ -24402,7 +24354,7 @@
 "names": [
 "Spectrum SportsNet LA"
 ],
-"icon": "https://zpmc.tmsimg.com/h3/NowShowing/87106/s77422_ll_h15_ac.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/87106/s77422_ld_h15_ac.png",
 "src": [
 "I690.87106.gracenote.com"
 ],
@@ -24420,8 +24372,8 @@
 "icon": "https://images.sr.roku.com/idType/roku-trc/context/trc/id/f450ca31c0f7dde46cfdccb15d2154cb/https%3A%2F%2Fimage.roku.com%2Fbh-uploads%2Fproduction%2FinfoHUDLogo%2F1775162724998_SPEED_SPORT_1_HUD_logo_260x147.png",
 "src": [
 "f450ca31c0f7dde46cfdccb15d2154cb",
-"plex.tv.Speed.Sport.1.plex",
-"647f8d22a2fc3fadb4721685-69cab85156654a7a82926dad"
+"f450ca31c0f7dde46cfdccb15d2154cb.Roku",
+"plex.tv.Speed.Sport.1.plex"
 ],
 "shift": 0,
 "key": "name:speed sport 1",
@@ -24434,11 +24386,11 @@
 "names": [
 "AT&T SportsNet Pittsburgh"
 ],
-"icon": "https://zpmc.tmsimg.com/h3/NowShowing/49882/s26028_ll_h15_ac.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/49882/s26028_ld_h15_ac.png",
 "src": [
 "I428.49882.gracenote.com",
-"sportsnetpittsburgh.us",
-"SportsNet.Pittsburgh.HD.us2"
+"SportsNet.Pittsburgh.HD.us2",
+"sportsnetpittsburgh.us"
 ],
 "shift": 0,
 "key": "name:at and t sportsnet pittsburgh",
@@ -24468,8 +24420,8 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/b9b0bdb7-77a8-44fd-9c1e-2b26e8a91a0d/SMS_LOGO_for_dark_bkg_1500x1000_-_Elaine_De_Santiago.png",
 "src": [
-"6a1610bebdf296985fd95603-64b719768ec13d5dcb7e6bb4",
-"647f8d22a2fc3fadb4721685-64b719768ec13d5dcb7e6bb4"
+"647f8d22a2fc3fadb4721685-64b719768ec13d5dcb7e6bb4",
+"6a1610bebdf296985fd95603-64b719768ec13d5dcb7e6bb4"
 ],
 "shift": 0,
 "key": "name:supermarket sweep",
@@ -24482,11 +24434,11 @@
 "names": [
 "Survivor"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/PH2800002XW_20260812T012910SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/SG3100005PR_20260818T060331SQUARE.png",
 "src": [
+"SG3100005PR",
 "PH2800002XW",
-"NZ900002WF",
-"TH39000021K"
+"NZ900002WF"
 ],
 "shift": 0,
 "key": "name:survivor",
@@ -24499,9 +24451,10 @@
 "names": [
 "T2"
 ],
-"icon": "https://tvpdotcomdynamiclogopus.samsungcloud.tv/resize?url=https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png&h=250",
+"icon": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBC600001QL_20260707T035924SQUARE.png",
 "src": [
-"USBC600001QL"
+"USBC600001QL",
+"137752.SamsungTVPlus"
 ],
 "shift": 0,
 "key": "name:t2",
@@ -24546,9 +24499,9 @@
 ],
 "icon": "https://provider-static.plex.tv/2/epg/channels/logos/gracenote/280e5bc9b7e116f901b3258fea16c453.png",
 "src": [
-"6a1610bebdf296985fd95603-5efe1de6e0b3f5003f5d9f88",
-"647f8d22a2fc3fadb4721685-5efe1de6e0b3f5003f5d9f88",
-"643054b1fc3be59477853717-5efe1de6e0b3f5003f5d9f88"
+"608049aefa2b8ae93c2c3a63-5efe1de6e0b3f5003f5d9f88",
+"697140a85d851f5e69414688-5efe1de6e0b3f5003f5d9f88",
+"5e20b730f2f8d5003d739db7-5efe1de6e0b3f5003f5d9f88"
 ],
 "shift": 0,
 "key": "name:the bob ross channel",
@@ -24564,7 +24517,7 @@
 "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602",
 "src": [
 "TheEdSullivanShow.us",
-"5e20b730f2f8d5003d739db7-640205c68ecb41f2d89d5814",
+"608049aefa2b8ae93c2c3a63-640205c68ecb41f2d89d5814",
 "6430aa45fc3be5947780904e-640205c68ecb41f2d89d5814"
 ],
 "shift": 0,
@@ -24578,7 +24531,7 @@
 "names": [
 "The First 48"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s114934_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/114934/s114934_ld_h15_aa.png",
 "src": [
 "I347.114934.schedulesdirect.org",
 "TheFirst.us",
@@ -24614,9 +24567,9 @@
 ],
 "icon": "https://provider-static.plex.tv/epg/cms/production/557e2a37-20f0-4e1f-8dc5-b99cbebaa33e/FilmRise_Unspeakable_Color_LogoRDX.png",
 "src": [
-"647f8d22a2fc3fadb4721685-6674baf1a9c715b93ca6ca90",
-"64305451fc3be5947773c339-6674baf1a9c715b93ca6ca90",
-"6a1610bebdf296985fd95603-6674baf1a9c715b93ca6ca90"
+"697140a85d851f5e69414688-6674baf1a9c715b93ca6ca90",
+"6a1610bebdf296985fd95603-6674baf1a9c715b93ca6ca90",
+"5e20b730f2f8d5003d739db7-6674baf1a9c715b93ca6ca90"
 ],
 "shift": 0,
 "key": "name:unspeakable",
@@ -24725,10 +24678,10 @@
 "names": [
 "Wanted: Dead or Alive"
 ],
-"icon": "https://i.imgur.com/vaSXaFp.png",
+"icon": "https://provider-static.plex.tv/epg/cms/production/94c5a66f-c118-4d32-b8cf-fbed9e1dd454/WantedDeadorAlive_15000x1000_darkbgd.png",
 "src": [
-"WantedDeadorAlive.us",
-"US190000918"
+"647f8d22a2fc3fadb4721685-61ddcc6023daf618ed44c29f",
+"6a1610bebdf296985fd95603-61ddcc6023daf618ed44c29f"
 ],
 "shift": 0,
 "key": "name:wanted dead or alive",
@@ -24916,7 +24869,7 @@
 "names": [
 "GOD TV"
 ],
-"icon": "https://logos.json.schedulesdirect.org/stationLogos/19af3dedb6175a15852f/s52697_dark_360w_270h.png",
+"icon": "https://zpmc.tmsimg.com/h3/NowShowing/52697/s52697_ld_h15_aa.png",
 "src": [
 "I365.52697.schedulesdirect.org",
 "GOD.TV.us2"
@@ -52391,6 +52344,30 @@
 ],
 "events": [
 {
+"id": "ATALANTA.SerieA",
+"names": [
+"US| PARAMOUNT PPV 088 [Torino vs. Venezia (2027-01-02 09:50:05)]"
+],
+"icon": "https://lo1.in/us/prmm.png",
+"sids": [
+"1240612"
+],
+"programmes": [
+[
+"20270101145000 +0000",
+"20270102145000 +0000",
+"Upcoming: Torino vs. Venezia",
+"Starts Sat Jan 2 9:50 AM ET"
+],
+[
+"20270102145000 +0000",
+"20270102175000 +0000",
+"Torino vs. Venezia",
+"PARAMOUNT PPV 88"
+]
+]
+},
+{
 "id": "ArizonaCardinals.sxm1",
 "names": [
 "US| NFL LIVE 10 [1pm Buccaneers at Ravens]"
@@ -52401,14 +52378,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Buccaneers at Ravens",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Buccaneers at Ravens",
 "NFL LIVE 10"
 ]
@@ -52425,16 +52402,40 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Chiefs at Bengals",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Chiefs at Bengals",
 "NFL LIVE 2"
+]
+]
+},
+{
+"id": "BOLOGNA.SerieA",
+"names": [
+"US| PARAMOUNT PPV 090 [Monza vs. Milan (2027-01-02 15:35:00)]"
+],
+"icon": "https://lo1.in/us/prmm.png",
+"sids": [
+"1240610"
+],
+"programmes": [
+[
+"20270101203500 +0000",
+"20270102203500 +0000",
+"Upcoming: Monza vs. Milan",
+"Starts Sat Jan 2 3:35 PM ET"
+],
+[
+"20270102203500 +0000",
+"20270102233500 +0000",
+"Monza vs. Milan",
+"PARAMOUNT PPV 90"
 ]
 ]
 },
@@ -52449,14 +52450,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Falcons at Browns",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Falcons at Browns",
 "NFL LIVE 3"
 ]
@@ -52473,14 +52474,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Titans at Lions",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Titans at Lions",
 "NFL LIVE 4"
 ]
@@ -52497,16 +52498,88 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Saints at Panthers",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Saints at Panthers",
 "NFL LIVE 9"
+]
+]
+},
+{
+"id": "FIORENTINA.SerieA",
+"names": [
+"US| PARAMOUNT PPV 086 [Cagliari vs. Genoa (2027-01-02 07:20:00)]"
+],
+"icon": "https://lo1.in/us/prmm.png",
+"sids": [
+"1240614"
+],
+"programmes": [
+[
+"20270101122000 +0000",
+"20270102122000 +0000",
+"Upcoming: Cagliari vs. Genoa",
+"Starts Sat Jan 2 7:20 AM ET"
+],
+[
+"20270102122000 +0000",
+"20270102152000 +0000",
+"Cagliari vs. Genoa",
+"PARAMOUNT PPV 86"
+]
+]
+},
+{
+"id": "JUVENTUS.SerieA",
+"names": [
+"US| PARAMOUNT PPV 089 [Roma vs. Frosinone (2027-01-02 12:50:00)]"
+],
+"icon": "https://lo1.in/us/prmm.png",
+"sids": [
+"1240611"
+],
+"programmes": [
+[
+"20270101175000 +0000",
+"20270102175000 +0000",
+"Upcoming: Roma vs. Frosinone",
+"Starts Sat Jan 2 12:50 PM ET"
+],
+[
+"20270102175000 +0000",
+"20270102205000 +0000",
+"Roma vs. Frosinone",
+"PARAMOUNT PPV 89"
+]
+]
+},
+{
+"id": "MILAN.SerieA",
+"names": [
+"US| PARAMOUNT PPV 087 [Fiorentina vs. Lazio (2027-01-02 09:50:00)]"
+],
+"icon": "https://lo1.in/us/prmm.png",
+"sids": [
+"1240613"
+],
+"programmes": [
+[
+"20270101145000 +0000",
+"20270102145000 +0000",
+"Upcoming: Fiorentina vs. Lazio",
+"Starts Sat Jan 2 9:50 AM ET"
+],
+[
+"20270102145000 +0000",
+"20270102175000 +0000",
+"Fiorentina vs. Lazio",
+"PARAMOUNT PPV 87"
 ]
 ]
 },
@@ -52521,14 +52594,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230230000 +0000",
+"20261231030008 +0000",
+"20261231230000 +0000",
 "Upcoming: UAlbany at lowa",
-"Starts Wed Dec 30 6:00 PM ET"
+"Starts Thu Dec 31 6:00 PM ET"
 ],
 [
-"20261230230000 +0000",
-"20261231020000 +0000",
+"20261231230000 +0000",
+"20270101020000 +0000",
 "UAlbany at lowa",
 "NCAAF 34"
 ]
@@ -52545,14 +52618,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261231000000 +0000",
+"20261231030008 +0000",
+"20270101000000 +0000",
 "Upcoming: North Carolina at Charlotte",
-"Starts Wed Dec 30 7:00 PM ET"
+"Starts Thu Dec 31 7:00 PM ET"
 ],
 [
-"20261231000000 +0000",
-"20261231030000 +0000",
+"20270101000000 +0000",
+"20270101030000 +0000",
 "North Carolina at Charlotte",
 "NCAAF 58"
 ]
@@ -52569,14 +52642,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230212500 +0000",
+"20261231030008 +0000",
+"20261231212500 +0000",
 "Upcoming: Rams at 49ers",
-"Starts Wed Dec 30 4:25 PM ET"
+"Starts Thu Dec 31 4:25 PM ET"
 ],
 [
-"20261230212500 +0000",
-"20261231002500 +0000",
+"20261231212500 +0000",
+"20270101002500 +0000",
 "Rams at 49ers",
 "NFL LIVE 12"
 ]
@@ -52593,14 +52666,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Broncos at Jets",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Broncos at Jets",
 "NFL LIVE 6"
 ]
@@ -52617,14 +52690,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230212500 +0000",
+"20261231030008 +0000",
+"20261231212500 +0000",
 "Upcoming: Giants at Seahawks",
-"Starts Wed Dec 30 4:25 PM ET"
+"Starts Thu Dec 31 4:25 PM ET"
 ],
 [
-"20261230212500 +0000",
-"20261231002500 +0000",
+"20261231212500 +0000",
+"20270101002500 +0000",
 "Giants at Seahawks",
 "NFL LIVE 13"
 ]
@@ -52641,14 +52714,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Colts at Eagles",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Colts at Eagles",
 "NFL LIVE 7"
 ]
@@ -52665,14 +52738,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Texans at Commanders",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Texans at Commanders",
 "NFL LIVE 8"
 ]
@@ -52689,58 +52762,16 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261230180000 +0000",
+"20261231030008 +0000",
+"20261231180000 +0000",
 "Upcoming: Bears at Dolphins",
-"Starts Wed Dec 30 1:00 PM ET"
+"Starts Thu Dec 31 1:00 PM ET"
 ],
 [
-"20261230180000 +0000",
-"20261230210000 +0000",
+"20261231180000 +0000",
+"20261231210000 +0000",
 "Bears at Dolphins",
 "NFL LIVE 5"
-]
-]
-},
-{
-"id": "US - PEACOCK 71 : PNC CHAMPIONSHIP PRO AM – 1:00 PM ET / 6:00 PM UK",
-"names": [
-"US| PEACOCK PPV 071 [Performance View: MIA vs. DAL (2026-12-29 19:30:00)]"
-],
-"icon": "https://lo1.in/ppvs/psbk.png",
-"sids": [
-"1257206"
-],
-"programmes": [
-[
-"20261230003000 +0000",
-"20261230033000 +0000",
-"Performance View: MIA vs. DAL",
-"PEACOCK PPV 71"
-]
-]
-},
-{
-"id": "US - PEACOCK 72 : PNC CHAMPIONSHIP DAY 1 – 1:00 PM ET / 6:00 PM UK",
-"names": [
-"US| PEACOCK PPV 072 [Performance View: HOU vs. LAL (2026-12-29 22:30:00)]"
-],
-"icon": "https://lo1.in/ppvs/psbk.png",
-"sids": [
-"1257205"
-],
-"programmes": [
-[
-"20261230030053 +0000",
-"20261230033000 +0000",
-"Upcoming: Performance View: HOU vs. LAL",
-"Starts Tue Dec 29 10:30 PM ET"
-],
-[
-"20261230033000 +0000",
-"20261230063000 +0000",
-"Performance View: HOU vs. LAL",
-"PEACOCK PPV 72"
 ]
 ]
 },
@@ -52755,14 +52786,14 @@
 ],
 "programmes": [
 [
-"20261230030053 +0000",
-"20261231010000 +0000",
+"20261231030008 +0000",
+"20270101010000 +0000",
 "Upcoming: iRacing",
-"Starts Wed Dec 30 8:00 PM ET"
+"Starts Thu Dec 31 8:00 PM ET"
 ],
 [
-"20261231010000 +0000",
-"20261231040000 +0000",
+"20270101010000 +0000",
+"20270101040000 +0000",
 "iRacing",
 "DIRTVISION 1"
 ]
